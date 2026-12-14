@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Full Map - Sohel Esports</title>
+<style>
+body {
+  margin: 0;
+  background: #080b14;
+  color: white;
+  font-family: Arial;
+  padding: 15px;
+}
+h1 {
+  color: #ff3434;
+  text-align: center;
+}
+.card {
+  background: #1b2232;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 25px;
+}
+.info {
+  font-size: 18px;
+  margin: 18px 0;
+}
+input {
+  width: 95%;
+  padding: 13px 5px;
+  border: 0;
+  border-radius: 7px;
+  margin: 10px 0;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  background: #ed3030;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  font-size: 17px;
+}
+</style>
+</head>
+<body>
+
+<h1>SOHEL ESPORTS</h1>
+
+<div class="card">
+<h2>🔥 FULL MAP TOURNAMENT</h2>
+
+<div class="info">Entry Fee: ₹5</div>
+<div class="info">Total Players: 50</div>
+<div class="info">Match Time: To be announced</div>
+
+<h3>Enter Your Details</h3>
+<input id="name" placeholder="Free Fire Name">
+
+<button onclick="join()">JOIN NOW</button>
+
+<p id="result"></p>
+</div>
+
+<script>
+function join() {
+  let name = document.getElementById("name").value;
+  if (!name) {
+    alert("Enter Free Fire Name");
+    return;
+  }
+  document.getElementById("result").innerText =
+    "Welcome " + name + "! Join request demo.";
+}
+</script>
+
+</body>
+</html>
