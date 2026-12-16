@@ -1,176 +1,295 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SOHEL ESPORTS - FULL MAP</title>
+<title>SOHEL ESPORTS - Tournament</title>
 
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;
- background:#080b14;
+ background:#08040f;
  color:white;
  font-family:Arial,sans-serif;
 }
 header{
- background:#171d2b;
- padding:22px;
  text-align:center;
- border-bottom:3px solid #ff3030;
+ padding:22px 10px;
+ background:linear-gradient(180deg,#19072b,#08040f);
+ border-bottom:2px solid #8d36ff;
 }
-header h1{color:#ff3030;margin:0 0 8px}
+.logo{
+ font-size:32px;
+ font-weight:900;
+ color:#ffd34e;
+ text-shadow:0 0 15px #a75bff;
+ letter-spacing:2px;
+}
+.logo span{
+ display:block;
+ color:white;
+ font-size:20px;
+ letter-spacing:5px;
+}
+.tabs{
+ display:flex;
+ justify-content:space-around;
+ padding:15px 5px;
+ background:#10091b;
+}
+.tabs button{
+ background:none;
+ border:0;
+ color:#aaa;
+ font-size:15px;
+ padding:10px;
+}
+.tabs button.active{
+ color:#ffd34e;
+ border-bottom:2px solid #ffd34e;
+}
 .container{
- padding:18px;
- max-width:500px;
+ max-width:520px;
  margin:auto;
+ padding:12px;
 }
 .card{
- background:#1b2232;
- padding:20px;
- border-radius:14px;
- margin-bottom:16px;
-}
-h2{text-align:center;color:#ff4545}
-.info{
- background:#101725;
- padding:13px;
- margin:10px 0;
- border-radius:8px;
-}
-input{
- width:100%;
+ background:linear-gradient(145deg,#1b0b2b,#090411);
+ border:1px solid #9b52c9;
+ border-radius:20px;
  padding:14px;
- border:0;
- border-radius:8px;
- margin:12px 0;
- font-size:16px;
+ margin-bottom:18px;
+ box-shadow:0 0 15px #64239b55;
 }
-button{
- width:100%;
- padding:14px;
- border:0;
- border-radius:8px;
- background:#ed3030;
+.tags{
+ display:flex;
+ gap:10px;
+ margin-bottom:15px;
+}
+.tag{
+ padding:9px 17px;
+ border-radius:12px;
+ font-weight:bold;
+}
+.solo{
+ background:#b77a08;
  color:white;
+ border:1px solid #ffd34e;
+}
+.map{
+ background:#5c078d;
+ color:white;
+ border:1px solid #bd55ff;
+}
+.match-title{
+ font-size:19px;
+ font-weight:bold;
+ line-height:1.5;
+ margin:12px 0 16px;
+}
+.banner{
+ height:170px;
+ border:1px solid #a64bff;
+ border-radius:14px;
+ background:
+ radial-gradient(circle at 25% 50%,#7b20bd,#170824 55%,#08040f);
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ margin-bottom:18px;
+}
+.banner h2{
+ color:white;
+ font-size:30px;
+ margin:5px;
+ text-shadow:0 0 12px #a000ff;
+}
+.banner strong{
+ color:#ffd42f;
+ font-size:27px;
+}
+.banner p{
+ color:#e4c7ff;
+ font-weight:bold;
+}
+.details{
+ display:grid;
+ grid-template-columns:1.1fr 1fr 1fr;
+ text-align:center;
+ border-top:1px solid #47205e;
+ border-bottom:1px solid #47205e;
+ padding:17px 0;
+ gap:5px;
+}
+.details div{
+ border-right:1px solid #47205e;
+ padding:4px;
+}
+.details div:last-child{border:0}
+.date{
+ color:#ffd34e;
+ font-size:16px;
+ line-height:1.6;
+}
+.prize{
  font-size:17px;
  font-weight:bold;
 }
-#message{color:#45e58a;text-align:center}
-#roomDetails{
- display:none;
- border:2px solid #45e58a;
+.perkill{
+ color:#d44bff;
+ font-size:17px;
+ font-weight:bold;
 }
-#countdown{color:#ffd34d;font-weight:bold}
-footer{text-align:center;color:#999;padding:20px}
+.bottom{
+ display:flex;
+ align-items:end;
+ justify-content:space-between;
+ gap:12px;
+ padding-top:20px;
+}
+.players{
+ flex:1;
+ font-size:22px;
+ font-weight:bold;
+}
+.bar{
+ height:12px;
+ background:#4a0872;
+ border-radius:20px;
+ margin-top:12px;
+ overflow:hidden;
+}
+.progress{
+ width:19%;
+ height:100%;
+ background:linear-gradient(90deg,#ffcf35,#a900ff);
+ border-radius:20px;
+}
+.join{
+ background:linear-gradient(100deg,#8d00d9,#420080);
+ color:#ffd34e;
+ border:2px solid #d6a5ff;
+ border-radius:17px;
+ padding:17px 22px;
+ font-size:22px;
+ font-weight:bold;
+ box-shadow:0 0 12px #a52cff;
+}
+.join:active{transform:scale(.97)}
+.note{
+ text-align:center;
+ color:#a99bb7;
+ font-size:12px;
+ margin:15px 0;
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<h1>SOHEL ESPORTS</h1>
-FREE FIRE TOURNAMENT
+ <div class="logo">SOHEL
+  <span>ESPORTS</span>
+ </div>
 </header>
+
+<div class="tabs">
+ <button class="active">ONGOING</button>
+ <button>UPCOMING</button>
+ <button>RESULTS</button>
+</div>
 
 <div class="container">
 
-<div class="card">
-<h2>FULL MAP</h2>
+ <div class="card">
 
-<div class="info">Entry Fee: ₹5 (Demo)</div>
-<div class="info">Players Per Match: 50</div>
-<div class="info">Match Schedule: Every 20 Minutes</div>
-<div class="info" id="matchTime">Next Match: Loading...</div>
-<div class="info" id="countdown">Loading countdown...</div>
+  <div class="tags">
+   <span class="tag solo">Solo</span>
+   <span class="tag map">Bermuda</span>
+  </div>
+
+  <div class="match-title">
+   🟡 Battle Royale - Esports Mode - Match #001
+  </div>
+
+  <div class="banner">
+   <h2>FREE FIRE</h2>
+   <strong>MAX</strong>
+   <p>SOHEL ESPORTS TOURNAMENT</p>
+  </div>
+
+  <div class="details">
+   <div class="date">
+    📅 <span id="matchDate">Loading</span><br>
+    <span id="matchTime">Loading</span>
+   </div>
+
+   <div class="prize">
+    PRIZE POOL<br>
+    ₹240
+   </div>
+
+   <div class="perkill">
+    PER KILL<br>
+    ₹3
+   </div>
+  </div>
+
+  <div class="bottom">
+   <div class="players">
+    <span id="playerCount">9/48</span>
+    <div class="bar">
+     <div class="progress" id="progress"></div>
+    </div>
+   </div>
+
+   <button class="join" onclick="joinMatch()">
+    🪙 JOIN ❯
+   </button>
+  </div>
+
+ </div>
+
+ <div class="note">
+  SOHEL ESPORTS • Tournament Demo
+ </div>
 
 </div>
-
-<div class="card">
-<h2>JOIN TOURNAMENT</h2>
-
-<input id="playerName" type="text"
-placeholder="Enter Free Fire Name">
-
-<button onclick="joinMatch()">JOIN NOW</button>
-
-<p id="message"></p>
-</div>
-
-<div class="card" id="roomDetails">
-<h2>ROOM DETAILS</h2>
-<div class="info" id="roomId">Room ID: Not announced</div>
-<div class="info" id="roomPassword">Password: Not announced</div>
-</div>
-
-</div>
-
-<footer>
-SOHEL ESPORTS © 2026
-</footer>
 
 <script>
-let joinedName = "";
-
-function joinMatch(){
- const name = document.getElementById("playerName").value.trim();
-
- if(!name){
-  alert("Please enter your Free Fire Name");
-  return;
- }
-
- joinedName = name;
-
- document.getElementById("message").innerText =
- "JOIN REQUEST RECEIVED! Welcome " + name;
-
-}
-
-function updateTimer(){
-
- const now = new Date();
- const start = new Date(now);
-
+function updateMatch(){
+ const now=new Date();
+ let start=new Date();
  start.setHours(20,0,0,0);
 
- const interval = 20 * 60 * 1000;
-
- if(now >= start){
-  const passed = now - start;
-  const slots = Math.floor(passed / interval) + 1;
-  start.setTime(start.getTime() + slots * interval);
+ if(now>=start){
+  const passed=now-start;
+  const slots=Math.floor(passed/1200000)+1;
+  start.setTime(start.getTime()+slots*1200000);
  }
 
- const diff = start - now;
+ document.getElementById("matchDate").innerText=
+ start.toLocaleDateString("en-IN");
 
- const h = Math.floor(diff / 3600000);
- const m = Math.floor((diff % 3600000) / 60000);
- const s = Math.floor((diff % 60000) / 1000);
-
- document.getElementById("matchTime").innerText =
- "Next Match: " +
- start.toLocaleTimeString([],{
+ document.getElementById("matchTime").innerText=
+ start.toLocaleTimeString("en-IN",{
   hour:"2-digit",minute:"2-digit"
  });
-
- document.getElementById("countdown").innerText =
- "Starts In: " + h + "h " + m + "m " + s + "s";
-
- const room = document.getElementById("roomDetails");
-
- if(diff <= 5 * 60 * 1000){
-  room.style.display = "block";
- }else{
-  room.style.display = "none";
- }
-
 }
 
-updateTimer();
-setInterval(updateTimer,1000);
+function joinMatch(){
+ const name=prompt("Enter your Free Fire Name:");
+ if(!name || !name.trim()) return;
+
+ alert("JOIN REQUEST RECEIVED! "+name+
+ "\nThis is a demo. Your entry is not saved yet.");
+}
+
+updateMatch();
 </script>
 
 </body>
