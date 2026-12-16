@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SOHEL ESPORTS - Tournament</title>
+<title>SOHEL ESPORTS</title>
 
 <style>
 *{box-sizing:border-box}
@@ -15,53 +15,78 @@ body{
  font-family:Arial,sans-serif;
 }
 header{
+ padding:20px 10px;
  text-align:center;
- padding:22px 10px;
- background:linear-gradient(180deg,#19072b,#08040f);
- border-bottom:2px solid #8d36ff;
+ background:linear-gradient(180deg,#210b35,#08040f);
+ border-bottom:2px solid #b77b19;
 }
 .logo{
- font-size:32px;
- font-weight:900;
  color:#ffd34e;
- text-shadow:0 0 15px #a75bff;
- letter-spacing:2px;
+ font-size:30px;
+ font-weight:900;
+ letter-spacing:3px;
+ text-shadow:0 0 15px #a34cff;
 }
 .logo span{
  display:block;
  color:white;
- font-size:20px;
- letter-spacing:5px;
+ font-size:17px;
+ letter-spacing:7px;
 }
 .tabs{
  display:flex;
  justify-content:space-around;
- padding:15px 5px;
- background:#10091b;
+ background:#120a1d;
+ padding:12px 0;
 }
-.tabs button{
- background:none;
- border:0;
+.tabs span{
  color:#aaa;
- font-size:15px;
  padding:10px;
+ font-weight:bold;
 }
-.tabs button.active{
+.tabs .active{
  color:#ffd34e;
  border-bottom:2px solid #ffd34e;
 }
 .container{
  max-width:520px;
  margin:auto;
- padding:12px;
+ padding:13px;
+}
+.banner{
+ height:185px;
+ border:2px solid #a65aff;
+ border-radius:17px;
+ background:radial-gradient(circle,#6920a4,#180824 65%,#08040f);
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ margin-bottom:18px;
+ box-shadow:0 0 18px #7a26c955;
+}
+.banner .fire{
+ font-size:37px;
+ font-weight:1000;
+ font-style:italic;
+ text-shadow:0 0 15px #ff9d25;
+}
+.banner .max{
+ color:#ffd34e;
+ font-size:28px;
+ font-weight:900;
+}
+.banner p{
+ color:#e5c9ff;
+ font-size:12px;
+ letter-spacing:3px;
 }
 .card{
- background:linear-gradient(145deg,#1b0b2b,#090411);
- border:1px solid #9b52c9;
- border-radius:20px;
- padding:14px;
- margin-bottom:18px;
- box-shadow:0 0 15px #64239b55;
+ background:linear-gradient(145deg,#21102e,#0b0612);
+ border:1px solid #bd8b37;
+ border-radius:18px;
+ padding:15px;
+ box-shadow:0 0 15px #8d43b955;
 }
 .tags{
  display:flex;
@@ -69,122 +94,84 @@ header{
  margin-bottom:15px;
 }
 .tag{
- padding:9px 17px;
- border-radius:12px;
+ padding:9px 18px;
+ border-radius:10px;
  font-weight:bold;
 }
 .solo{
- background:#b77a08;
- color:white;
+ background:#9c680d;
  border:1px solid #ffd34e;
 }
 .map{
- background:#5c078d;
- color:white;
- border:1px solid #bd55ff;
+ background:#590b88;
+ border:1px solid #c66aff;
 }
-.match-title{
+h2{
  font-size:19px;
- font-weight:bold;
- line-height:1.5;
- margin:12px 0 16px;
-}
-.banner{
- height:170px;
- border:1px solid #a64bff;
- border-radius:14px;
- background:
- radial-gradient(circle at 25% 50%,#7b20bd,#170824 55%,#08040f);
- display:flex;
- flex-direction:column;
- justify-content:center;
- align-items:center;
- text-align:center;
- margin-bottom:18px;
-}
-.banner h2{
- color:white;
- font-size:30px;
- margin:5px;
- text-shadow:0 0 12px #a000ff;
-}
-.banner strong{
- color:#ffd42f;
- font-size:27px;
-}
-.banner p{
- color:#e4c7ff;
- font-weight:bold;
+ margin:12px 0 18px;
 }
 .details{
  display:grid;
- grid-template-columns:1.1fr 1fr 1fr;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+.detail{
+ background:#170d21;
+ border:1px solid #56306d;
+ border-radius:12px;
  text-align:center;
- border-top:1px solid #47205e;
- border-bottom:1px solid #47205e;
- padding:17px 0;
- gap:5px;
+ padding:13px 5px;
 }
-.details div{
- border-right:1px solid #47205e;
- padding:4px;
+.detail small{
+ display:block;
+ color:#c7a8d9;
+ margin-bottom:8px;
 }
-.details div:last-child{border:0}
-.date{
+.detail strong{
  color:#ffd34e;
- font-size:16px;
- line-height:1.6;
-}
-.prize{
- font-size:17px;
- font-weight:bold;
-}
-.perkill{
- color:#d44bff;
- font-size:17px;
- font-weight:bold;
-}
-.bottom{
- display:flex;
- align-items:end;
- justify-content:space-between;
- gap:12px;
- padding-top:20px;
+ font-size:20px;
 }
 .players{
- flex:1;
- font-size:22px;
+ margin-top:20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.count{
+ font-size:23px;
  font-weight:bold;
+ color:#ffd34e;
 }
 .bar{
  height:12px;
- background:#4a0872;
+ background:#4b1768;
  border-radius:20px;
- margin-top:12px;
+ margin-top:10px;
  overflow:hidden;
 }
 .progress{
- width:19%;
+ width:0%;
  height:100%;
- background:linear-gradient(90deg,#ffcf35,#a900ff);
- border-radius:20px;
+ background:linear-gradient(90deg,#ffd34e,#a000ff);
+ transition:width .3s;
 }
 .join{
- background:linear-gradient(100deg,#8d00d9,#420080);
- color:#ffd34e;
+ width:100%;
+ margin-top:20px;
+ padding:16px;
  border:2px solid #d6a5ff;
- border-radius:17px;
- padding:17px 22px;
- font-size:22px;
+ border-radius:13px;
+ background:linear-gradient(90deg,#7900c8,#430080);
+ color:white;
+ font-size:21px;
  font-weight:bold;
- box-shadow:0 0 12px #a52cff;
 }
-.join:active{transform:scale(.97)}
+.join:active{transform:scale(.98)}
 .note{
  text-align:center;
  color:#a99bb7;
  font-size:12px;
- margin:15px 0;
+ margin:18px 0;
 }
 </style>
 </head>
@@ -192,104 +179,105 @@ header{
 <body>
 
 <header>
- <div class="logo">SOHEL
+ <div class="logo">
+  SOHEL
   <span>ESPORTS</span>
  </div>
 </header>
 
 <div class="tabs">
- <button class="active">ONGOING</button>
- <button>UPCOMING</button>
- <button>RESULTS</button>
+ <span class="active">ONGOING</span>
+ <span>UPCOMING</span>
+ <span>RESULTS</span>
 </div>
 
 <div class="container">
 
+ <div class="banner">
+  <div class="fire">FREE FIRE</div>
+  <div class="max">MAX</div>
+  <p>SOHEL ESPORTS</p>
+ </div>
+
  <div class="card">
 
   <div class="tags">
-   <span class="tag solo">Solo</span>
-   <span class="tag map">Bermuda</span>
+   <span class="tag solo">SOLO</span>
+   <span class="tag map">BERMUDA</span>
   </div>
 
-  <div class="match-title">
-   🟡 Battle Royale - Esports Mode - Match #001
-  </div>
-
-  <div class="banner">
-   <h2>FREE FIRE</h2>
-   <strong>MAX</strong>
-   <p>SOHEL ESPORTS TOURNAMENT</p>
-  </div>
+  <h2>🏆 SOHEL ESPORTS - MATCH #001</h2>
 
   <div class="details">
-   <div class="date">
-    📅 <span id="matchDate">Loading</span><br>
-    <span id="matchTime">Loading</span>
+
+   <div class="detail">
+    <small>ENTRY FEE</small>
+    <strong>₹5</strong>
    </div>
 
-   <div class="prize">
-    PRIZE POOL<br>
-    ₹240
+   <div class="detail">
+    <small>PRIZE POOL</small>
+    <strong>₹240</strong>
    </div>
 
-   <div class="perkill">
-    PER KILL<br>
-    ₹3
+   <div class="detail">
+    <small>PER KILL</small>
+    <strong>₹3</strong>
    </div>
+
+   <div class="detail">
+    <small>PLAYERS</small>
+    <strong>48</strong>
+   </div>
+
   </div>
 
-  <div class="bottom">
-   <div class="players">
-    <span id="playerCount">9/48</span>
-    <div class="bar">
-     <div class="progress" id="progress"></div>
-    </div>
-   </div>
-
-   <button class="join" onclick="joinMatch()">
-    🪙 JOIN ❯
-   </button>
+  <div class="players">
+   <strong>PLAYERS JOINED</strong>
+   <span class="count" id="count">0/48</span>
   </div>
+
+  <div class="bar">
+   <div class="progress" id="progress"></div>
+  </div>
+
+  <button class="join" onclick="joinMatch()">
+   JOIN NOW ❯
+  </button>
 
  </div>
 
  <div class="note">
-  SOHEL ESPORTS • Tournament Demo
+  SOHEL ESPORTS • DEMO VERSION
  </div>
 
 </div>
 
 <script>
-function updateMatch(){
- const now=new Date();
- let start=new Date();
- start.setHours(20,0,0,0);
-
- if(now>=start){
-  const passed=now-start;
-  const slots=Math.floor(passed/1200000)+1;
-  start.setTime(start.getTime()+slots*1200000);
- }
-
- document.getElementById("matchDate").innerText=
- start.toLocaleDateString("en-IN");
-
- document.getElementById("matchTime").innerText=
- start.toLocaleTimeString("en-IN",{
-  hour:"2-digit",minute:"2-digit"
- });
-}
+let joined=0;
+const maxPlayers=48;
 
 function joinMatch(){
+ if(joined>=maxPlayers){
+  alert("MATCH FULL!");
+  return;
+ }
+
  const name=prompt("Enter your Free Fire Name:");
+
  if(!name || !name.trim()) return;
 
- alert("JOIN REQUEST RECEIVED! "+name+
- "\nThis is a demo. Your entry is not saved yet.");
-}
+ joined++;
 
-updateMatch();
+ document.getElementById("count").innerText=
+ joined+"/"+maxPlayers;
+
+ document.getElementById("progress").style.width=
+ (joined/maxPlayers*100)+"%";
+
+ alert("JOIN REQUEST RECEIVED!\nPlayer: "+name+
+ "\nDemo registration only.");
+}
 </script>
 
 </body>
