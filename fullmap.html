@@ -1,86 +1,177 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Full Map - Sohel Esports</title>
+<title>SOHEL ESPORTS - FULL MAP</title>
+
 <style>
-body {
-  margin: 0;
-  background: #080b14;
-  color: white;
-  font-family: Arial;
-  padding: 15px;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080b14;
+ color:white;
+ font-family:Arial,sans-serif;
 }
-h1 {
-  color: #ff3434;
-  text-align: center;
+header{
+ background:#171d2b;
+ padding:22px;
+ text-align:center;
+ border-bottom:3px solid #ff3030;
 }
-.card {
-  background: #1b2232;
-  padding: 20px;
-  border-radius: 12px;
-  margin-top: 25px;
+header h1{color:#ff3030;margin:0 0 8px}
+.container{
+ padding:18px;
+ max-width:500px;
+ margin:auto;
 }
-.info {
-  font-size: 18px;
-  margin: 18px 0;
+.card{
+ background:#1b2232;
+ padding:20px;
+ border-radius:14px;
+ margin-bottom:16px;
 }
-input {
-  width: 95%;
-  padding: 13px 5px;
-  border: 0;
-  border-radius: 7px;
-  margin: 10px 0;
+h2{text-align:center;color:#ff4545}
+.info{
+ background:#101725;
+ padding:13px;
+ margin:10px 0;
+ border-radius:8px;
 }
-button {
-  width: 100%;
-  padding: 14px;
-  background: #ed3030;
-  color: white;
-  border: 0;
-  border-radius: 7px;
-  font-size: 17px;
+input{
+ width:100%;
+ padding:14px;
+ border:0;
+ border-radius:8px;
+ margin:12px 0;
+ font-size:16px;
 }
+button{
+ width:100%;
+ padding:14px;
+ border:0;
+ border-radius:8px;
+ background:#ed3030;
+ color:white;
+ font-size:17px;
+ font-weight:bold;
+}
+#message{color:#45e58a;text-align:center}
+#roomDetails{
+ display:none;
+ border:2px solid #45e58a;
+}
+#countdown{color:#ffd34d;font-weight:bold}
+footer{text-align:center;color:#999;padding:20px}
 </style>
 </head>
+
 <body>
 
+<header>
 <h1>SOHEL ESPORTS</h1>
+FREE FIRE TOURNAMENT
+</header>
+
+<div class="container">
 
 <div class="card">
-<h2>🔥 FULL MAP TOURNAMENT</h2>
+<h2>FULL MAP</h2>
 
-<div class="info">Entry Fee: ₹5</div>
-<div class="info">Total Players: 50</div>
-<div class="info">Match Schedule: Every 20 Minutes</div>
+<div class="info">Entry Fee: ₹5 (Demo)</div>
 <div class="info">Players Per Match: 50</div>
-<div class="info">Entry Fee: ₹5</div>
-<div class="info">Match Slots: 8:00 PM, 8:20 PM, 8:40 PM, 9:00 PM</div>
+<div class="info">Match Schedule: Every 20 Minutes</div>
+<div class="info" id="matchTime">Next Match: Loading...</div>
+<div class="info" id="countdown">Loading countdown...</div>
 
-<h3>Enter Your Details</h3>
-<input id="name" placeholder="Free Fire Name">
-
-<button onclick="join()">JOIN NOW</button>
-
-<p id="result"></p>
 </div>
 
+<div class="card">
+<h2>JOIN TOURNAMENT</h2>
+
+<input id="playerName" type="text"
+placeholder="Enter Free Fire Name">
+
+<button onclick="joinMatch()">JOIN NOW</button>
+
+<p id="message"></p>
+</div>
+
+<div class="card" id="roomDetails">
+<h2>ROOM DETAILS</h2>
+<div class="info" id="roomId">Room ID: Not announced</div>
+<div class="info" id="roomPassword">Password: Not announced</div>
+</div>
+
+</div>
+
+<footer>
+SOHEL ESPORTS © 2026
+</footer>
+
 <script>
-function join() {
-  let name = document.getElementById("name").value;
-  if (!name) {
-    alert("Enter Free Fire Name");
-    return;
-  }
-  document.getElementById("result").innerText =
-    document.getElementById("result").innerText = "JOIN REQUEST RECEIVED! " + name + " — FULL MAP Demo.";
+let joinedName = "";
+
+function joinMatch(){
+ const name = document.getElementById("playerName").value.trim();
+
+ if(!name){
+  alert("Please enter your Free Fire Name");
+  return;
+ }
+
+ joinedName = name;
+
+ document.getElementById("message").innerText =
+ "JOIN REQUEST RECEIVED! Welcome " + name;
+
 }
+
+function updateTimer(){
+
+ const now = new Date();
+ const start = new Date(now);
+
+ start.setHours(20,0,0,0);
+
+ const interval = 20 * 60 * 1000;
+
+ if(now >= start){
+  const passed = now - start;
+  const slots = Math.floor(passed / interval) + 1;
+  start.setTime(start.getTime() + slots * interval);
+ }
+
+ const diff = start - now;
+
+ const h = Math.floor(diff / 3600000);
+ const m = Math.floor((diff % 3600000) / 60000);
+ const s = Math.floor((diff % 60000) / 1000);
+
+ document.getElementById("matchTime").innerText =
+ "Next Match: " +
+ start.toLocaleTimeString([],{
+  hour:"2-digit",minute:"2-digit"
+ });
+
+ document.getElementById("countdown").innerText =
+ "Starts In: " + h + "h " + m + "m " + s + "s";
+
+ const room = document.getElementById("roomDetails");
+
+ if(diff <= 5 * 60 * 1000){
+  room.style.display = "block";
+ }else{
+  room.style.display = "none";
+ }
+
+}
+
+updateTimer();
+setInterval(updateTimer,1000);
 </script>
-<div class="info">Match Schedule: Every 20 Minutes</div>
-<div class="info">Players Per Match: 50</div>
-<div class="info">Entry Fee: ₹5</div>
-<div class="info">Match Slots: 8:00 PM, 8:20 PM, 8:40 PM, 9:00 PM</div>
+
 </body>
 </html>
