@@ -22,7 +22,7 @@ header{
 }
 header h1{color:#ff3434;margin:0}
 header p{margin:7px 0 0;color:#aaa}
-h2{text-align:center;color:white;margin:25px 0}
+h2{text-align:center;margin:25px 0}
 .login-box{
  background:#171d2a;
  border:1px solid #343b4d;
@@ -51,15 +51,13 @@ button{
  font-weight:bold;
  font-size:15px;
 }
+.switch{
+ background:#343b4d;
+}
 #message{
  color:#ff7777;
  text-align:center;
  font-size:14px;
-}
-#recaptcha-container{
- margin:15px 0;
- display:flex;
- justify-content:center;
 }
 .games{
  display:grid;
@@ -80,10 +78,6 @@ button{
  object-fit:cover;
 }
 .game h3{font-size:15px;padding:5px}
-.game button{
- width:90%;
- margin-bottom:13px;
-}
 footer{text-align:center;color:#888;padding:25px}
 .hidden{display:none}
 </style>
@@ -97,22 +91,17 @@ footer{text-align:center;color:#888;padding:25px}
 </header>
 
 <div id="loginPage">
-<h2>LOGIN WITH MOBILE</h2>
+<h2 id="formTitle">CREATE ACCOUNT</h2>
 
 <div class="login-box">
-<label>Mobile Number</label>
-<input id="phone" type="tel" maxlength="10"
-placeholder="Enter 10 digit mobile number">
+<input id="email" type="email" placeholder="Enter Email">
+<input id="password" type="password" placeholder="Enter Password">
 
-<div id="recaptcha-container"></div>
+<button id="mainBtn" onclick="submitAuth()">REGISTER</button>
 
-<button id="sendBtn" onclick="sendOTP()">SEND OTP</button>
-
-<div id="otpArea" class="hidden">
-<label>Enter OTP</label>
-<input id="otp" type="number" placeholder="Enter OTP">
-<button onclick="verifyOTP()">VERIFY OTP</button>
-</div>
+<button class="switch" onclick="switchMode()" id="switchBtn">
+Already have an account? LOGIN
+</button>
 
 <p id="message"></p>
 </div>
@@ -142,13 +131,13 @@ placeholder="Enter 10 digit mobile number">
 
 <script type="module">
 
-import { initializeApp }
+import {initializeApp}
 from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
 
 import {
  getAuth,
- RecaptchaVerifier,
- signInWithPhoneNumber,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
  onAuthStateChanged,
  signOut
 }
@@ -168,90 +157,57 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-let confirmationResult;
-let recaptchaVerifier;
+let loginMode = false;
 
-const message = document.getElementById("message");
+window.switchMode = function(){
+ loginMode = !loginMode;
 
-function showMessage(text){
- message.textContent = text;
-}
+ document.getElementById("formTitle").textContent =
+ loginMode ? "LOGIN" : "CREATE ACCOUNT";
 
-function setupCaptcha(){
- if(recaptchaVerifier){
-  recaptchaVerifier.clear();
- }
+ document.getElementById("mainBtn").textContent =
+ loginMode ? "LOGIN" : "REGISTER";
 
- recaptchaVerifier = new RecaptchaVerifier(
-  auth,
-  "recaptcha-container",
-  {
-   size:"normal",
-   callback:()=>{
-    showMessage("CAPTCHA verified. Now press SEND OTP.");
-   },
-   "expired-callback":()=>{
-    showMessage("CAPTCHA expired. Please verify again.");
-   }
-  }
- );
+ document.getElementById("switchBtn").textContent =
+ loginMode
+ ? "New user? REGISTER"
+ : "Already have an account? LOGIN";
 
- recaptchaVerifier.render();
-}
-
-window.sendOTP = async function(){
-
- const number = document.getElementById("phone").value.trim();
-
- if(!/^[0-9]{10}$/.test(number)){
-  showMessage("Enter a valid 10 digit mobile number.");
-  return;
- }
-
- try{
-  showMessage("Please complete CAPTCHA...");
-
-  if(!recaptchaVerifier){
-   setupCaptcha();
-   showMessage("Complete CAPTCHA, then press SEND OTP again.");
-   return;
-  }
-
-  confirmationResult = await signInWithPhoneNumber(
-   auth,
-   "+91"+number,
-   recaptchaVerifier
-  );
-
-  document.getElementById("otpArea").classList.remove("hidden");
-  showMessage("OTP sent. Check your SMS.");
-
- }catch(error){
-  showMessage(error.message);
-  setupCaptcha();
- }
+ document.getElementById("message").textContent = "";
 };
 
-window.verifyOTP = async function(){
+window.submitAuth = async function(){
 
- const code = document.getElementById("otp").value.trim();
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
 
- if(!code){
-  showMessage("Enter the OTP first.");
+ const message = document.getElementById("message");
+
+ if(!email || !password){
+  message.textContent = "Enter email and password.";
+  return;
+ }
+
+ if(password.length < 6){
+  message.textContent = "Password must be at least 6 characters.";
   return;
  }
 
  try{
-  await confirmationResult.confirm(code);
-  showMessage("Login successful!");
+  if(loginMode){
+   await signInWithEmailAndPassword(auth,email,password);
+  }else{
+   await createUserWithEmailAndPassword(auth,email,password);
+  }
+
+  message.textContent = "Success!";
 
  }catch(error){
-  showMessage(error.message);
+  message.textContent = error.message;
  }
 };
 
 onAuthStateChanged(auth,(user)=>{
-
  if(user){
   document.getElementById("loginPage").classList.add("hidden");
   document.getElementById("homePage").classList.remove("hidden");
@@ -265,10 +221,11 @@ window.logout = async function(){
  await signOut(auth);
 };
 
-setupCaptcha();
-
 </script>
 </body>
 </html>
+
+
+
 
 
