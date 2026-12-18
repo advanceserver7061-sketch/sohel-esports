@@ -7,212 +7,422 @@
 <title>SOHEL ESPORTS</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:white;font-family:Arial}
-header{background:#151515;padding:18px;display:flex;justify-content:space-between;border-bottom:2px solid #ed2525}
-.logo{color:#ff3030;font-size:22px;font-weight:900}
-.hero{padding:25px 16px;background:linear-gradient(120deg,#480909,#111)}
-.hero h1{font-size:27px;margin:0 0 10px}
-.hero span{color:#ff3030}
-.hero p{color:#bbb;font-size:13px}
-.balance{margin:15px;padding:17px;background:#191919;border:1px solid #333;border-radius:12px;display:flex;justify-content:space-between}
-.balance b{color:#ff3030;font-size:21px}
-.section{padding:12px 15px}
-.section h2{font-size:19px;border-left:4px solid red;padding-left:10px}
-.games{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.card{background:#191919;border:1px solid #333;border-radius:12px;overflow:hidden}
-.photo{height:125px;position:relative;background:linear-gradient(130deg,#650d0d,#171717)}
-.photo img{width:100%;height:100%;object-fit:cover}
-.info{padding:12px}
-.info h3{font-size:15px;margin:0 0 8px}
+body{margin:0;background:#090a0e;color:white;font-family:Arial}
+header{height:65px;background:#15151b;border-bottom:2px solid #ed2929;display:flex;align-items:center;justify-content:space-between;padding:0 15px;position:sticky;top:0;z-index:10}
+.logo{font-size:20px;font-weight:900;color:#ff3535}
+button{cursor:pointer;border:0;border-radius:7px;padding:12px;background:#ed2929;color:white;font-weight:bold}
+.page{display:none;padding:16px;padding-bottom:95px}
+.page.active{display:block}
+.hero{padding:24px 17px;background:linear-gradient(120deg,#570c12,#191018,#090a0e);border-radius:12px;margin:15px 0}
+.hero h1{font-size:25px;margin:0 0 8px}
+.red{color:#ff3636}
+.muted{color:#aaa;font-size:13px}
+.balance{background:#191920;border:1px solid #34343b;padding:16px;border-radius:12px;display:flex;justify-content:space-between;margin:15px 0}
+.balance strong{font-size:23px;color:#ff3838}
+h2{font-size:19px;border-left:4px solid #ef2929;padding-left:10px}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#191920;border:1px solid #33333b;border-radius:11px;overflow:hidden}
+.cover{height:130px;position:relative;background:#251016}
+.cover img{width:100%;height:100%;object-fit:cover}
+.info{padding:11px}
+.info h3{font-size:14px;margin:0 0 8px}
 .info p{font-size:12px;color:#aaa}
-button{background:#ed2525;color:white;border:0;padding:11px;border-radius:6px;font-weight:bold;width:100%;cursor:pointer}
-.info button{margin-top:8px}
-.nav{display:flex;justify-content:space-around;background:#171717;padding:15px;position:sticky;bottom:0}
-.nav button{width:auto;background:none;color:white}
-.modal{display:none;position:fixed;inset:0;background:#000d;align-items:center;justify-content:center;padding:15px;z-index:5}
-.box{background:#1a1a1a;border:1px solid red;padding:20px;border-radius:12px;width:100%;max-width:400px}
-input{width:100%;padding:13px;margin:8px 0;background:#292929;color:white;border:1px solid #555;border-radius:6px}
-.close{color:red;float:right;font-size:25px}
-.match{background:#191919;padding:15px;border-radius:10px;margin:12px 0}
-small{color:#aaa}
+.info button{width:100%;font-size:12px}
+.match{background:#191920;border:1px solid #383840;border-radius:10px;padding:15px;margin:12px 0}
+.match h3{margin-top:0}
+.match button{width:100%;margin-top:10px}
+input,select,textarea{width:100%;padding:13px;margin:8px 0;background:#202027;border:1px solid #444;color:white;border-radius:7px}
+.box{background:#191920;padding:15px;border-radius:10px;margin:12px 0}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#17171e;border-top:1px solid #444;display:flex;justify-content:space-around;padding:9px 2px;z-index:10}
+.bottom button{background:none;color:white;font-size:11px;padding:7px 4px}
+.bottom button.active{color:#ff3838}
+.small{font-size:12px;color:#aaa}
+.row{display:flex;justify-content:space-between;gap:10px}
+.list{padding:12px;border-bottom:1px solid #333}
+.hidden{display:none}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">🔥 SOHEL ESPORTS</div>
-<div>☰</div>
+ <div class="logo">🔥 SOHEL ESPORTS</div>
+ <div id="headerCoins">🪙 10</div>
 </header>
 
-<div class="hero">
-<h1>WELCOME TO <span>SOHEL ESPORTS</span></h1>
-<p>INDIA'S FREE FIRE TOURNAMENT PLATFORM</p>
-<p>PLAY • COMPETE • WIN</p>
-</div>
+<!-- HOME -->
+<section class="page active" id="home">
+ <div class="hero">
+  <h1>WELCOME TO<br><span class="red">SOHEL ESPORTS</span></h1>
+  <p>INDIA GAMING COMMUNITY</p>
+  <p class="muted">PLAY • COMPETE • IMPROVE</p>
+ </div>
 
-<div class="balance">
-<div>MY COINS<br><b id="coins">10</b></div>
-<div>MY MATCHES<br><b id="joined">0</b></div>
-</div>
+ <div class="balance">
+  <div>MY COINS<br><strong id="homeCoins">10</strong></div>
+  <div>MY MATCHES<br><strong id="homeMatches">0</strong></div>
+ </div>
 
-<section class="section">
-<h2>🔥 SELECT GAME MODE</h2>
-<div class="games">
+ <h2>🔥 FREE FIRE GAME MODES</h2>
+ <div class="games">
 
-<div class="card">
-<div class="photo">
-<img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500">
-</div>
-<div class="info">
-<h3>FULL MAP</h3>
-<p>Battle Royale Tournament</p>
-<button onclick="showMatches('FULL MAP')">VIEW MATCH</button>
-</div>
-</div>
+  <div class="card">
+   <div class="cover">
+    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600" alt="Full Map gaming artwork">
+   </div>
+   <div class="info">
+    <h3>FREE FIRE FULL MAP</h3>
+    <p>Battle Royale</p>
+    <button onclick="openMode('FULL MAP')">PLAY NOW</button>
+   </div>
+  </div>
 
-<div class="card">
-<div class="photo">
-<img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=500">
-</div>
-<div class="info">
-<h3>CLASH SQUAD</h3>
-<p>Squad Battle Tournament</p>
-<button onclick="showMatches('CLASH SQUAD')">VIEW MATCH</button>
-</div>
-</div>
+  <div class="card">
+   <div class="cover">
+    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600" alt="Clash Squad gaming artwork">
+   </div>
+   <div class="info">
+    <h3>CLASH SQUAD</h3>
+    <p>Squad Battle</p>
+    <button onclick="openMode('CLASH SQUAD')">PLAY NOW</button>
+   </div>
+  </div>
 
-<div class="card">
-<div class="photo">
-<img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500">
-</div>
-<div class="info">
-<h3>LONE WOLF 1V1</h3>
-<p>Solo Battle Tournament</p>
-<button onclick="showMatches('LONE WOLF 1V1')">VIEW MATCH</button>
-</div>
-</div>
+  <div class="card">
+   <div class="cover">
+    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600" alt="Lone Wolf gaming artwork">
+   </div>
+   <div class="info">
+    <h3>LONE WOLF 1V1</h3>
+    <p>Solo Battle</p>
+    <button onclick="openMode('LONE WOLF 1V1')">PLAY NOW</button>
+   </div>
+  </div>
 
-<div class="card">
-<div class="photo">
-<img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=500">
-</div>
-<div class="info">
-<h3>LONE WOLF 2V2</h3>
-<p>Duo Battle Tournament</p>
-<button onclick="showMatches('LONE WOLF 2V2')">VIEW MATCH</button>
-</div>
-</div>
-
-</div>
+  <div class="card">
+   <div class="cover">
+    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600" alt="Duo gaming artwork">
+   </div>
+   <div class="info">
+    <h3>LONE WOLF 2V2</h3>
+    <p>Duo Battle</p>
+    <button onclick="openMode('LONE WOLF 2V2')">PLAY NOW</button>
+   </div>
+  </div>
+ </div>
 </section>
 
-<section class="section">
-<h2>🏆 TOURNAMENTS</h2>
-<div id="matches"></div>
+<!-- TOURNAMENT -->
+<section class="page" id="tournament">
+ <h2>🏆 TOURNAMENTS</h2>
+ <p class="muted">Select your Free Fire tournament.</p>
+ <div id="tournamentList"></div>
 </section>
 
-<div class="nav">
-<button onclick="home()">🏠 Home</button>
-<button onclick="profile()">👤 Profile</button>
-<button onclick="leaderboard()">🏆 Leaderboard</button>
+<!-- WALLET -->
+<section class="page" id="wallet">
+ <h2>🪙 MY WALLET</h2>
+ <div class="box">
+  <p>AVAILABLE TEST COINS</p>
+  <strong class="red" style="font-size:32px" id="walletCoins">10</strong>
+ </div>
+ <h2>COIN HISTORY</h2>
+ <div id="history"></div>
+ <p class="small">Demo points only. No cash deposits or withdrawals.</p>
+</section>
+
+<!-- PROFILE -->
+<section class="page" id="profile">
+ <h2>👤 MY PROFILE</h2>
+ <div class="box">
+  <p>PLAYER NAME</p>
+  <h3 id="profileName">Guest Player</h3>
+  <p>FREE FIRE NAME</p>
+  <h3 id="profileFF">Not added</h3>
+  <p>ACCOUNT ID</p>
+  <p id="profileID" class="red"></p>
+  <button onclick="editProfile()">EDIT PROFILE</button>
+ </div>
+ <div class="box">
+  <h3>MY MATCHES</h3>
+  <div id="myMatches"></div>
+ </div>
+</section>
+
+<!-- LEADERBOARD -->
+<section class="page" id="leaderboard">
+ <h2>🥇 LEADERBOARD</h2>
+ <div id="leaderList"></div>
+</section>
+
+<!-- SUPPORT -->
+<section class="page" id="support">
+ <h2>🎧 HELP & SUPPORT</h2>
+ <div class="box">
+  <p>SOHEL ESPORTS SUPPORT</p>
+  <p class="muted">Contact the website administrator for account or tournament help.</p>
+  <textarea id="supportMsg" placeholder="Write your message"></textarea>
+  <button onclick="sendSupport()">SEND MESSAGE</button>
+  <p id="supportResult"></p>
+ </div>
+</section>
+
+<!-- ADMIN -->
+<section class="page" id="admin">
+ <h2>⚙️ ADMIN PANEL</h2>
+ <div class="box">
+  <h3>Create Tournament (Demo)</h3>
+  <select id="adminGame">
+   <option>FULL MAP</option>
+   <option>CLASH SQUAD</option>
+   <option>LONE WOLF 1V1</option>
+   <option>LONE WOLF 2V2</option>
+  </select>
+  <input id="adminFee" type="number" placeholder="Entry Coins">
+  <input id="adminLimit" type="number" placeholder="Maximum Players">
+  <input id="adminTime" type="datetime-local">
+  <button onclick="createTournament()">CREATE TOURNAMENT</button>
+ </div>
+ <div class="box">
+  <h3>Room Details</h3>
+  <input id="roomTournament" type="number" placeholder="Tournament ID">
+  <input id="roomID" placeholder="Room ID">
+  <input id="roomPass" placeholder="Room Password">
+  <button onclick="saveRoom()">SAVE ROOM DETAILS</button>
+ </div>
+ <div class="box">
+  <h3>Manage Tournaments</h3>
+  <div id="adminList"></div>
+ </div>
+ <p class="small">Local demo admin only. Not secure for a public website.</p>
+</section>
+
+<!-- JOIN MODAL -->
+<div id="joinModal" class="hidden" style="position:fixed;inset:0;background:#000e;z-index:20;padding:20px;align-items:center;justify-content:center">
+ <div class="box" style="width:100%;max-width:400px">
+  <div class="row">
+   <h3 id="joinTitle">JOIN MATCH</h3>
+   <button onclick="closeJoin()">X</button>
+  </div>
+  <p id="joinDetails" class="muted"></p>
+  <input id="ffInput" placeholder="Your Free Fire Name">
+  <button onclick="confirmJoin()">CONFIRM JOIN</button>
+  <p id="joinMessage"></p>
+ </div>
 </div>
 
-<div class="modal" id="modal">
-<div class="box">
-<span class="close" onclick="closeModal()">×</span>
-<h2 id="modalTitle">TOURNAMENT</h2>
-<p id="modalInfo"></p>
-<input id="ffname" placeholder="Enter Free Fire Name">
-<button onclick="joinMatch()">JOIN MATCH</button>
-<p id="msg"></p>
-</div>
-</div>
+<nav class="bottom">
+ <button onclick="showPage('home',this)" class="active">🏠<br>Home</button>
+ <button onclick="showPage('tournament',this)">🏆<br>Matches</button>
+ <button onclick="showPage('wallet',this)">🪙<br>Wallet</button>
+ <button onclick="showPage('leaderboard',this)">🥇<br>Ranks</button>
+ <button onclick="showPage('profile',this)">👤<br>Profile</button>
+</nav>
 
 <script>
-let coins=Number(localStorage.getItem('se_coins')||10);
-let players=JSON.parse(localStorage.getItem('se_players')||'[]');
-let currentGame='';
-let currentMatch=null;
+const KEY='sohel_esports_demo_v1';
 
-let matches=JSON.parse(localStorage.getItem('se_matches')||'[]');
+let data=JSON.parse(localStorage.getItem(KEY)||'null');
+
+if(!data){
+ data={
+  coins:10,
+  playerName:'Guest Player',
+  ffName:'',
+  playerID:'SE'+Math.floor(100000+Math.random()*900000),
+  tournaments:[],
+  joined:[],
+  history:[{text:'Welcome Bonus',amount:10}],
+  messages:[]
+ };
+ localStorage.setItem(KEY,JSON.stringify(data));
+}
+
+let selectedTournament=null;
+let selectedMode='';
 
 function save(){
-localStorage.setItem('se_coins',coins);
-localStorage.setItem('se_players',JSON.stringify(players));
-localStorage.setItem('se_matches',JSON.stringify(matches));
-update();
+ localStorage.setItem(KEY,JSON.stringify(data));
+ render();
 }
 
-function update(){
-document.getElementById('coins').innerText=coins;
-document.getElementById('joined').innerText=players.length;
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ if(id==='tournament')renderTournaments();
+ if(id==='admin')renderAdmin();
+ if(id==='leaderboard')renderLeaderboard();
+ if(id==='profile')renderProfile();
 }
 
-function showMatches(game){
-currentGame=game;
-document.getElementById('matches').innerHTML='';
-let found=matches.filter(m=>m.game===game);
-if(!found.length){
-document.getElementById('matches').innerHTML='<p>No tournaments available.</p>';
-}
-found.forEach(m=>{
-let d=document.createElement('div');
-d.className='match';
-d.innerHTML='<h3>'+m.game+'</h3><p>Entry Fee: '+m.fee+' Coins</p><p>Players: '+m.count+'/'+m.limit+'</p>';
-let b=document.createElement('button');
-b.innerText='JOIN NOW';
-b.onclick=()=>openJoin(m);
-d.appendChild(b);
-document.getElementById('matches').appendChild(d);
-});
-document.getElementById('matches').scrollIntoView({behavior:'smooth'});
+function render(){
+ document.getElementById('homeCoins').innerText=data.coins;
+ document.getElementById('walletCoins').innerText=data.coins;
+ document.getElementById('headerCoins').innerText='🪙 '+data.coins;
+ document.getElementById('homeMatches').innerText=data.joined.length;
+ document.getElementById('history').innerHTML=data.history.map(h=>
+ '<div class="list">'+h.text+' <b class="red">+'+h.amount+'</b></div>'
+ ).join('')||'No history';
+ renderTournaments();
 }
 
-function openJoin(m){
-currentMatch=m;
-document.getElementById('modalTitle').innerText=m.game;
-document.getElementById('modalInfo').innerText='Entry Fee: '+m.fee+' Coins | Players: '+m.count+'/'+m.limit;
-document.getElementById('msg').innerText='';
-document.getElementById('modal').style.display='flex';
+function openMode(mode){
+ selectedMode=mode;
+ showPage('tournament');
+ renderTournaments();
 }
 
-function joinMatch(){
-let name=document.getElementById('ffname').value.trim();
-if(!name)return alert('Enter Free Fire Name');
-if(!currentMatch)return;
-if(currentMatch.count>=currentMatch.limit)return alert('Match Full');
-if(players.some(p=>p.match===currentMatch.id))return alert('Already Joined');
-if(coins<currentMatch.fee)return alert('Not enough coins');
-coins-=currentMatch.fee;
-players.push({name,match:currentMatch.id,game:currentMatch.game});
-currentMatch.count++;
-save();
-document.getElementById('msg').innerText='Join Successful!';
-document.getElementById('modalInfo').innerText='Players: '+currentMatch.count+'/'+currentMatch.limit;
+function renderTournaments(){
+ let list=document.getElementById('tournamentList');
+ let arr=data.tournaments.filter(t=>!selectedMode||t.game===selectedMode);
+ list.innerHTML='';
+ if(!arr.length){
+  list.innerHTML='<div class="box">No tournaments available for this mode yet.</div>';
+  return;
+ }
+ arr.forEach(t=>{
+  let count=data.joined.filter(j=>j.tid===t.id).length;
+  let d=document.createElement('div');
+  d.className='match';
+  let h=document.createElement('h3');
+  h.innerText='🔥 '+t.game;
+  let p=document.createElement('p');
+  p.innerText='Entry: '+t.fee+' Test Coins';
+  let q=document.createElement('p');
+  q.innerText='Players: '+count+'/'+t.limit;
+  let tm=document.createElement('p');
+  tm.className='small';
+  tm.innerText='Match: '+(t.time||'Time not set');
+  let b=document.createElement('button');
+  b.innerText='JOIN NOW';
+  b.onclick=()=>openJoin(t);
+  d.append(h,p,q,tm,b);
+  list.appendChild(d);
+ });
 }
 
-function closeModal(){
-document.getElementById('modal').style.display='none';
+function openJoin(t){
+ selectedTournament=t;
+ document.getElementById('joinTitle').innerText=t.game;
+ document.getElementById('joinDetails').innerText='Entry: '+t.fee+' coins | Maximum Players: '+t.limit;
+ document.getElementById('ffInput').value=data.ffName;
+ document.getElementById('joinMessage').innerText='';
+ document.getElementById('joinModal').style.display='flex';
+ document.getElementById('joinModal').classList.remove('hidden');
 }
 
-function home(){window.scrollTo({top:0,behavior:'smooth'})}
-function profile(){alert('Coins: '+coins+'\nJoined Matches: '+players.length)}
-function leaderboard(){
-let names=players.map(p=>p.name).join('\n');
-alert('LEADERBOARD\n'+(names||'No players yet'));
+function closeJoin(){
+ document.getElementById('joinModal').style.display='none';
 }
 
-function adminCreate(){
-let game=prompt('Game Mode');
-let fee=Number(prompt('Entry Fee'));
-let limit=Number(prompt('Player Limit'));
-if(!game||!fee||!limit)return;
-matches.push({id:Date.now(),game,fee,limit,count:0});
-save();
-showMatches(game);
+function confirmJoin(){
+ let name=document.getElementById('ffInput').value.trim();
+ let t=selectedTournament;
+ if(!t)return;
+ if(!name)return alert('Enter your Free Fire name');
+ if(data.joined.some(j=>j.tid===t.id))return alert('Already joined this tournament');
+ let count=data.joined.filter(j=>j.tid===t.id).length;
+ if(count>=t.limit)return alert('Tournament is full');
+ if(data.coins<t.fee)return alert('Not enough test coins');
+ data.coins-=t.fee;
+ data.ffName=name;
+ data.joined.push({tid:t.id,game:t.game,name:name});
+ data.history.unshift({text:'Joined '+t.game,amount:-t.fee});
+ save();
+ document.getElementById('joinMessage').innerText='Join successful!';
+ renderProfile();
 }
 
-update();
+function createTournament(){
+ let fee=Number(document.getElementById('adminFee').value);
+ let limit=Number(document.getElementById('adminLimit').value);
+ if(!fee||fee<0||!limit||limit<1)return alert('Enter valid details');
+ let game=document.getElementById('adminGame').value;
+ data.tournaments.push({
+  id:Date.now(),
+  game:game,
+  fee:fee,
+  limit:limit,
+  time:document.getElementById('adminTime').value
+ });
+ save();
+ alert('Demo tournament created');
+}
+
+function saveRoom(){
+ let id=Number(document.getElementById('roomTournament').value);
+ let t=data.tournaments.find(x=>x.id===id);
+ if(!t)return alert('Tournament ID not found');
+ t.room=document.getElementById('roomID').value.trim();
+ t.pass=document.getElementById('roomPass').value.trim();
+ save();
+ alert('Demo room details saved');
+}
+
+function renderAdmin(){
+ let el=document.getElementById('adminList');
+ el.innerHTML='';
+ data.tournaments.forEach(t=>{
+  let d=document.createElement('div');
+  d.className='list';
+  d.innerText='ID: '+t.id+' | '+t.game+' | '+t.fee+' coins';
+  let b=document.createElement('button');
+  b.innerText='DELETE';
+  b.style.marginTop='8px';
+  b.onclick=()=>{
+   if(confirm('Delete tournament?')){
+    data.tournaments=data.tournaments.filter(x=>x.id!==t.id);
+    data.joined=data.joined.filter(x=>x.tid!==t.id);
+    save();
+    renderAdmin();
+   }
+  };
+  d.appendChild(b);
+  el.appendChild(d);
+ });
+ if(!data.tournaments.length)el.innerText='No tournaments created';
+}
+
+function renderProfile(){
+ document.getElementById('profileName').innerText=data.playerName;
+ document.getElementById('profileFF').innerText=data.ffName||'Not added';
+ document.getElementById('profileID').innerText=data.playerID;
+ document.getElementById('myMatches').innerHTML=data.joined.map(j=>
+ '<div class="list">'+j.game+' — '+j.name+'</div>'
+ ).join('')||'No matches joined';
+}
+
+function editProfile(){
+ let n=prompt('Enter player name',data.playerName);
+ if(n)data.playerName=n.trim();
+ let f=prompt('Enter Free Fire name',data.ffName);
+ if(f!==null)data.ffName=f.trim();
+ save();
+ renderProfile();
+}
+
+function renderLeaderboard(){
+ let el=document.getElementById('leaderList');
+ let counts={};
+ data.joined.forEach(j=>counts[j.name]=(counts[j.name]||0)+1);
+ let arr=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+ el.innerHTML=arr.map((p,i)=>
+ '<div class="box">#'+(i+1)+' '+p[0]+' <b class="red">'+p[1]+' Matches</b></div>'
+ ).join('')||'<div class="box">No players yet</div>';
+}
+
+function sendSupport(){
+ let msg=document.getElementById('supportMsg').value.trim();
+ if(!msg)return alert('Write a message');
+ data.messages.push(msg);
+ save();
+ document.getElementById('supportResult').innerText='Message saved on this device.';
+ document.getElementById('supportMsg').value='';
+}
+
+render();
+renderProfile();
 </script>
 </body>
 </html>
