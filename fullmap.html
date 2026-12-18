@@ -9,170 +9,81 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#08040f;
- color:white;
+ margin:0;background:#08040f;color:white;
  font-family:Arial,sans-serif;
 }
 header{
- padding:20px 10px;
- text-align:center;
+ padding:20px 10px;text-align:center;
  background:linear-gradient(180deg,#210b35,#08040f);
  border-bottom:2px solid #b77b19;
 }
 .logo{
- color:#ffd34e;
- font-size:30px;
- font-weight:900;
- letter-spacing:3px;
- text-shadow:0 0 15px #a34cff;
+ color:#ffd34e;font-size:30px;font-weight:900;
+ letter-spacing:3px;text-shadow:0 0 15px #a34cff;
 }
 .logo span{
- display:block;
- color:white;
- font-size:17px;
- letter-spacing:7px;
+ display:block;color:white;font-size:17px;letter-spacing:7px;
 }
 .tabs{
- display:flex;
- justify-content:space-around;
- background:#120a1d;
- padding:12px 0;
+ display:flex;justify-content:space-around;
+ background:#120a1d;padding:12px 0;
 }
-.tabs span{
- color:#aaa;
- padding:10px;
- font-weight:bold;
-}
-.tabs .active{
- color:#ffd34e;
- border-bottom:2px solid #ffd34e;
-}
-.container{
- max-width:520px;
- margin:auto;
- padding:13px;
-}
+.tabs span{color:#aaa;padding:10px;font-weight:bold}
+.tabs .active{color:#ffd34e;border-bottom:2px solid #ffd34e}
+.container{max-width:520px;margin:auto;padding:13px}
 .banner{
- height:185px;
- border:2px solid #a65aff;
- border-radius:17px;
+ height:185px;border:2px solid #a65aff;border-radius:17px;
  background:radial-gradient(circle,#6920a4,#180824 65%,#08040f);
- display:flex;
- flex-direction:column;
- justify-content:center;
- align-items:center;
- margin-bottom:18px;
+ display:flex;flex-direction:column;justify-content:center;
+ align-items:center;margin-bottom:18px;
  box-shadow:0 0 18px #7a26c955;
 }
 .banner .fire{
- font-size:37px;
- font-weight:1000;
- font-style:italic;
+ font-size:37px;font-weight:1000;font-style:italic;
  text-shadow:0 0 15px #ff9d25;
 }
-.banner .max{
- color:#ffd34e;
- font-size:28px;
- font-weight:900;
-}
-.banner p{
- color:#e5c9ff;
- font-size:12px;
- letter-spacing:3px;
-}
+.banner .max{color:#ffd34e;font-size:28px;font-weight:900}
+.banner p{color:#e5c9ff;font-size:12px;letter-spacing:3px}
 .card{
  background:linear-gradient(145deg,#21102e,#0b0612);
- border:1px solid #bd8b37;
- border-radius:18px;
- padding:15px;
+ border:1px solid #bd8b37;border-radius:18px;padding:15px;
  box-shadow:0 0 15px #8d43b955;
 }
-.tags{
- display:flex;
- gap:10px;
- margin-bottom:15px;
-}
-.tag{
- padding:9px 18px;
- border-radius:10px;
- font-weight:bold;
-}
-.solo{
- background:#9c680d;
- border:1px solid #ffd34e;
-}
-.map{
- background:#590b88;
- border:1px solid #c66aff;
-}
-h2{
- font-size:19px;
- margin:12px 0 18px;
-}
-.details{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
-}
+.tags{display:flex;gap:10px;margin-bottom:15px}
+.tag{padding:9px 18px;border-radius:10px;font-weight:bold}
+.solo{background:#9c680d;border:1px solid #ffd34e}
+.map{background:#590b88;border:1px solid #c66aff}
+h2{font-size:19px;margin:12px 0 18px}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .detail{
- background:#170d21;
- border:1px solid #56306d;
- border-radius:12px;
- text-align:center;
- padding:13px 5px;
+ background:#170d21;border:1px solid #56306d;
+ border-radius:12px;text-align:center;padding:13px 5px;
 }
-.detail small{
- display:block;
- color:#c7a8d9;
- margin-bottom:8px;
-}
-.detail strong{
- color:#ffd34e;
- font-size:20px;
-}
+.detail small{display:block;color:#c7a8d9;margin-bottom:8px}
+.detail strong{color:#ffd34e;font-size:20px}
 .players{
- margin-top:20px;
- display:flex;
- justify-content:space-between;
- align-items:center;
+ margin-top:20px;display:flex;
+ justify-content:space-between;align-items:center;
 }
-.count{
- font-size:23px;
- font-weight:bold;
- color:#ffd34e;
-}
+.count{font-size:23px;font-weight:bold;color:#ffd34e}
 .bar{
- height:12px;
- background:#4b1768;
- border-radius:20px;
- margin-top:10px;
- overflow:hidden;
+ height:12px;background:#4b1768;border-radius:20px;
+ margin-top:10px;overflow:hidden;
 }
 .progress{
- width:0%;
- height:100%;
+ width:0%;height:100%;
  background:linear-gradient(90deg,#ffd34e,#a000ff);
  transition:width .3s;
 }
 .join{
- width:100%;
- margin-top:20px;
- padding:16px;
- border:2px solid #d6a5ff;
- border-radius:13px;
+ width:100%;margin-top:20px;padding:16px;
+ border:2px solid #d6a5ff;border-radius:13px;
  background:linear-gradient(90deg,#7900c8,#430080);
- color:white;
- font-size:21px;
- font-weight:bold;
+ color:white;font-size:21px;font-weight:bold;
 }
 .join:active{transform:scale(.98)}
-.note{
- text-align:center;
- color:#a99bb7;
- font-size:12px;
- margin:18px 0;
-}
+.join:disabled{opacity:.5}
+.note{text-align:center;color:#a99bb7;font-size:12px;margin:18px 0}
 </style>
 </head>
 
@@ -209,27 +120,22 @@ h2{
   <h2>🏆 SOHEL ESPORTS - MATCH #001</h2>
 
   <div class="details">
-
    <div class="detail">
     <small>ENTRY FEE</small>
-    <strong>₹5</strong>
+    <strong>FREE DEMO</strong>
    </div>
-
    <div class="detail">
     <small>PRIZE POOL</small>
-    <strong>₹240</strong>
+    <strong>DEMO</strong>
    </div>
-
    <div class="detail">
     <small>PER KILL</small>
-    <strong>₹3</strong>
+    <strong>DEMO</strong>
    </div>
-
    <div class="detail">
-    <small>PLAYERS</small>
+    <small>MAX PLAYERS</small>
     <strong>48</strong>
    </div>
-
   </div>
 
   <div class="players">
@@ -241,8 +147,8 @@ h2{
    <div class="progress" id="progress"></div>
   </div>
 
-  <button class="join" onclick="joinMatch()">
-   JOIN NOW ❯
+  <button class="join" id="joinButton" disabled>
+   LOADING...
   </button>
 
  </div>
@@ -253,31 +159,210 @@ h2{
 
 </div>
 
-<script>
-let joined=0;
-const maxPlayers=48;
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
 
-function joinMatch(){
- if(joined>=maxPlayers){
+import { getAuth, onAuthStateChanged } from
+"https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+import {
+ getDatabase, ref, onValue, runTransaction
+} from
+"https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyAUdCVcmKVbs8RO8kX_anN70SHh1Items0",
+ authDomain: "sohel-esports.firebaseapp.com",
+ databaseURL: "https://sohel-esports-default-rtdb.asia-southeast1.firebasedatabase.app",
+ projectId: "sohel-esports",
+ storageBucket: "sohel-esports.firebasestorage.app",
+ messagingSenderId: "892808651587",
+ appId: "1:892808651587:web:55eaf41bacd646161e05f6",
+ measurementId: "G-WNZZCXNTQB"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+const maxPlayers = 48;
+
+const countElement = document.getElementById("count");
+const progressElement = document.getElementById("progress");
+const joinButton = document.getElementById("joinButton");
+
+let currentUser = null;
+let totalPlayers = 0;
+let stopPlayersListener = null;
+let databaseReady = false;
+
+function updateButton() {
+ if (!currentUser) {
+  joinButton.innerText = "LOGIN REQUIRED";
+  joinButton.disabled = true;
+  return;
+ }
+
+ if (!databaseReady) {
+  joinButton.innerText = "LOADING...";
+  joinButton.disabled = true;
+  return;
+ }
+
+ if (totalPlayers >= maxPlayers) {
+  joinButton.innerText = "MATCH FULL";
+  joinButton.disabled = true;
+  return;
+ }
+
+ joinButton.innerText = "JOIN NOW ❯";
+ joinButton.disabled = false;
+}
+
+function updateCount(number) {
+ totalPlayers = number;
+
+ countElement.innerText = number + "/" + maxPlayers;
+
+ const percent = Math.min(
+  (number / maxPlayers) * 100, 100
+ );
+
+ progressElement.style.width = percent + "%";
+
+ updateButton();
+}
+
+onAuthStateChanged(auth, (user) => {
+
+ currentUser = user;
+ databaseReady = false;
+
+ if (stopPlayersListener) {
+  stopPlayersListener();
+  stopPlayersListener = null;
+ }
+
+ if (!user) {
+  updateButton();
+  return;
+ }
+
+ updateButton();
+
+ const playersRef = ref(db, "players");
+
+ stopPlayersListener = onValue(
+  playersRef,
+  (snapshot) => {
+
+   const number = snapshot.exists()
+    ? snapshot.numChildren()
+    : 0;
+
+   databaseReady = true;
+   updateCount(number);
+
+  },
+  (error) => {
+
+   console.error(error);
+   databaseReady = false;
+   joinButton.innerText = "DATABASE ERROR";
+   joinButton.disabled = true;
+
+   alert("Database read error: " + error.message);
+  }
+ );
+});
+
+window.joinMatch = async function() {
+
+ if (!currentUser) {
+  alert("Please login first!");
+  return;
+ }
+
+ if (!databaseReady) {
+  alert("Please wait. Database is loading.");
+  return;
+ }
+
+ if (totalPlayers >= maxPlayers) {
   alert("MATCH FULL!");
   return;
  }
 
- const name=prompt("Enter your Free Fire Name:");
+ const name = prompt("Enter your Free Fire Name:");
 
- if(!name || !name.trim()) return;
+ if (name === null || !name.trim()) {
+  return;
+ }
 
- joined++;
+ const cleanName = name.trim();
 
- document.getElementById("count").innerText=
- joined+"/"+maxPlayers;
+ if (cleanName.length > 20) {
+  alert("Name must be 20 characters or less.");
+  return;
+ }
 
- document.getElementById("progress").style.width=
- (joined/maxPlayers*100)+"%";
+ joinButton.disabled = true;
+ joinButton.innerText = "PLEASE WAIT...";
 
- alert("JOIN REQUEST RECEIVED!\nPlayer: "+name+
- "\nDemo registration only.");
-}
+ try {
+
+  const playerRef = ref(
+   db,
+   "players/" + currentUser.uid
+  );
+
+  const result = await runTransaction(
+   playerRef,
+   (oldData) => {
+
+    if (oldData !== null) {
+     return;
+    }
+
+    if (totalPlayers >= maxPlayers) {
+     return;
+    }
+
+    return {
+     name: cleanName,
+     joinedAt: Date.now()
+    };
+   }
+  );
+
+  if (result.committed) {
+
+   alert(
+    "JOIN SUCCESSFUL!\nPlayer: " +
+    cleanName +
+    "\nDemo registration only."
+   );
+
+  } else {
+
+   alert("Already joined or match is full!");
+
+  }
+
+ } catch (error) {
+
+  console.error(error);
+  alert("JOIN ERROR: " + error.message);
+
+ } finally {
+
+  updateButton();
+
+ }
+};
+
+joinButton.addEventListener("click", window.joinMatch);
 </script>
 
 </body>
