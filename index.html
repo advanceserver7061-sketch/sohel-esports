@@ -9,223 +9,502 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#090b12;
- color:white;
- font-family:Arial,sans-serif;
+ margin:0;background:#090611;color:#fff;
+ font-family:Arial,sans-serif
 }
 header{
- background:#151925;
- padding:22px 12px;
- text-align:center;
- border-bottom:2px solid #ff3434;
+ background:#160d25;padding:18px 12px;
+ text-align:center;border-bottom:2px solid #a66bff
 }
-header h1{color:#ff3434;margin:0}
-header p{margin:7px 0 0;color:#aaa}
-h2{text-align:center;margin:25px 0}
-.login-box{
- background:#171d2a;
- border:1px solid #343b4d;
- border-radius:12px;
- padding:18px;
- margin:20px 14px;
+header h1{margin:0;color:#d5a6ff;letter-spacing:2px}
+header p{margin:6px 0 0;color:#c7b5d9;font-size:12px}
+.container{max-width:850px;margin:auto;padding:14px}
+.card{
+ background:#181025;border:1px solid #49315f;
+ border-radius:13px;padding:15px;margin:12px 0
 }
-input{
- width:100%;
- padding:13px;
- margin:10px 0;
- border-radius:7px;
- border:1px solid #555;
- background:#090b12;
- color:white;
- font-size:16px;
+h2{color:#d5a6ff;font-size:20px}
+h3{margin:5px 0;color:#fff}
+input,select{
+ width:100%;padding:12px;margin:7px 0;
+ border:1px solid #68458c;border-radius:8px;
+ background:#0d0815;color:white;font-size:15px
 }
 button{
- background:#ed3030;
- color:white;
- border:0;
- padding:13px;
- width:100%;
- margin:10px 0;
- border-radius:7px;
- font-weight:bold;
- font-size:15px;
+ border:0;border-radius:8px;padding:12px 16px;
+ background:#9b4dff;color:white;font-weight:bold;
+ cursor:pointer;margin:5px 3px
 }
-.switch{
- background:#343b4d;
+button.secondary{background:#38264d}
+button.red{background:#b83254}
+button:disabled{opacity:.5}
+.small{font-size:12px;color:#c6b7d4}
+.gold{color:#ffd36b}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{flex:1}
+.mode{
+ display:inline-block;background:#30203f;
+ border:1px solid #8b58b7;border-radius:9px;
+ padding:12px;margin:4px;cursor:pointer
 }
-#message{
- color:#ff7777;
- text-align:center;
- font-size:14px;
-}
-.games{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:14px;
- padding:14px;
-}
-.game{
- background:#171d2a;
- border:1px solid #343b4d;
- border-radius:12px;
- overflow:hidden;
- text-align:center;
-}
-.game img{
- width:100%;
- height:135px;
- object-fit:cover;
-}
-.game h3{font-size:15px;padding:5px}
-footer{text-align:center;color:#888;padding:25px}
-.hidden{display:none}
+.hidden{display:none!important}
+.tag{color:#ffd36b;font-size:12px}
+.progress{height:8px;background:#30233d;border-radius:10px;overflow:hidden}
+.progress div{height:100%;background:#b36aff;width:0%}
+hr{border:0;border-top:1px solid #49315f;margin:15px 0}
+.match-title{color:#e0b8ff}
+.notice{background:#251b31;padding:10px;border-radius:8px;font-size:13px}
 </style>
 </head>
 
 <body>
-
 <header>
-<h1>SOHEL ESPORTS</h1>
-<p>FREE FIRE TOURNAMENT</p>
+ <h1>SOHEL ESPORTS</h1>
+ <p>ALL INDIA FREE FIRE MAX TOURNAMENT</p>
 </header>
 
-<div id="loginPage">
-<h2 id="formTitle">CREATE ACCOUNT</h2>
+<div class="container">
 
-<div class="login-box">
-<input id="email" type="email" placeholder="Enter Email">
-<input id="password" type="password" placeholder="Enter Password">
+<!-- LOGIN -->
+<section id="authSection" class="card">
+ <h2>Login / Register</h2>
+ <input id="email" type="email" placeholder="Email address">
+ <input id="password" type="password" placeholder="Password">
+ <input id="ffName" placeholder="Free Fire Name">
+ <input id="state" placeholder="State">
+ <input id="city" placeholder="City">
+ <div class="row">
+  <button onclick="registerUser()">REGISTER</button>
+  <button class="secondary" onclick="loginUser()">LOGIN</button>
+ </div>
+ <p id="authMessage" class="small"></p>
+ <p class="small">Demo platform. अपने अकाउंट का पासवर्ड किसी को न बताएं।</p>
+</section>
 
-<button id="mainBtn" onclick="submitAuth()">REGISTER</button>
+<!-- APP -->
+<section id="appSection" class="hidden">
+ <div class="card">
+  <div class="row" style="justify-content:space-between;align-items:center">
+   <div>
+    <h3 id="welcome">Welcome</h3>
+    <p class="small" id="userInfo"></p>
+   </div>
+   <button class="red" onclick="logoutUser()">LOGOUT</button>
+  </div>
+ </div>
 
-<button class="switch" onclick="switchMode()" id="switchBtn">
-Already have an account? LOGIN
-</button>
+ <div class="row">
+  <button onclick="showTab('home')">HOME</button>
+  <button onclick="showTab('matches')">TOURNAMENTS</button>
+  <button onclick="showTab('results')">RESULTS</button>
+  <button onclick="showTab('profile')">PROFILE</button>
+  <button id="adminTabButton" class="hidden" onclick="showTab('admin')">ADMIN</button>
+ </div>
 
-<p id="message"></p>
+ <!-- HOME -->
+ <section id="tab-home">
+  <div class="card">
+   <h2>Choose Your Game Mode</h2>
+   <div class="mode" onclick="filterMode('Full Map')">🗺️ FULL MAP</div>
+   <div class="mode" onclick="filterMode('Clash Squad')">⚔️ CLASH SQUAD</div>
+   <div class="mode" onclick="filterMode('Lone Wolf 1v1')">🐺 LONE WOLF 1v1</div>
+   <div class="mode" onclick="filterMode('Lone Wolf 2v2')">🐺 LONE WOLF 2v2</div>
+  </div>
+  <div class="card">
+   <h2>Upcoming Tournaments</h2>
+   <div id="homeMatches" class="small">Loading tournaments...</div>
+  </div>
+ </section>
+
+ <!-- MATCHES -->
+ <section id="tab-matches" class="hidden">
+  <div class="card">
+   <h2 id="matchHeading">All Tournaments</h2>
+   <button class="secondary" onclick="filterMode('All')">SHOW ALL</button>
+   <div id="matchList">Loading...</div>
+  </div>
+ </section>
+
+ <!-- RESULTS -->
+ <section id="tab-results" class="hidden">
+  <div class="card">
+   <h2>Results & Leaderboard</h2>
+   <div id="resultsList">Loading results...</div>
+  </div>
+ </section>
+
+ <!-- PROFILE -->
+ <section id="tab-profile" class="hidden">
+  <div class="card">
+   <h2>My Profile</h2>
+   <p id="profileDetails"></p>
+   <hr>
+   <h3>My Joined Matches</h3>
+   <div id="myJoins">Loading...</div>
+  </div>
+ </section>
+
+ <!-- ADMIN -->
+ <section id="tab-admin" class="hidden">
+  <div class="card">
+   <h2>Admin Panel</h2>
+   <p class="small">यह पैनल केवल Firebase में Admin UID सेट होने पर खुलेगा।</p>
+
+   <h3>Create Tournament</h3>
+   <input id="newTitle" placeholder="Tournament name">
+   <select id="newMode">
+    <option>Full Map</option>
+    <option>Clash Squad</option>
+    <option>Lone Wolf 1v1</option>
+    <option>Lone Wolf 2v2</option>
+   </select>
+   <input id="newMap" placeholder="Map name (e.g. Bermuda)">
+   <input id="newPlayers" type="number" min="2" max="100" placeholder="Maximum players">
+   <input id="newTime" type="datetime-local">
+   <button onclick="createMatch()">CREATE TOURNAMENT</button>
+
+   <hr>
+   <h3>Manage Tournaments</h3>
+   <div id="adminMatches">Loading...</div>
+
+   <hr>
+   <h3>Publish Result</h3>
+   <input id="resultMatchId" placeholder="Tournament ID">
+   <input id="resultWinner" placeholder="Winner Free Fire Name">
+   <input id="resultNote" placeholder="Result details">
+   <button onclick="publishResult()">PUBLISH RESULT</button>
+  </div>
+ </section>
+</section>
+
+<div class="notice">
+ <b>SOHEL ESPORTS DEMO:</b> इस वेबसाइट में कोई असली पैसे जमा, भुगतान या निकासी नहीं होती। Demo features का कोई cash value नहीं है।
 </div>
 </div>
 
-<div id="homePage" class="hidden">
-<h2>SELECT YOUR GAME</h2>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
-<div class="games">
-<div class="game">
-<img src="https://placehold.co/400x250/202b40/ffffff?text=FULL+MAP">
-<h3>FULL MAP</h3>
-<button onclick="location.href='fullmap.html'">PLAY NOW</button>
-</div>
-
-<div class="game">
-<img src="https://placehold.co/400x250/202b40/ffffff?text=CLASH+SQUAD">
-<h3>CLASH SQUAD</h3>
-<button onclick="alert('Coming Soon')">PLAY NOW</button>
-</div>
-</div>
-
-<button onclick="logout()">LOG OUT</button>
-</div>
-
-<footer>SOHEL ESPORTS</footer>
-
-<script type="module">
-
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-
-import {
- getAuth,
- createUserWithEmailAndPassword,
- signInWithEmailAndPassword,
- onAuthStateChanged,
- signOut
-}
-from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
-
+<script>
+// FIREBASE CONFIGURATION
 const firebaseConfig = {
  apiKey: "AIzaSyAUdCVcmKVbs8RO8kX_anN70SHh1Items0",
  authDomain: "sohel-esports.firebaseapp.com",
  databaseURL: "https://sohel-esports-default-rtdb.asia-southeast1.firebasedatabase.app",
  projectId: "sohel-esports",
- storageBucket: "sohel-esports.firebasestorage.app",
- messagingSenderId: "892808651587",
- appId: "1:892808651587:web:55eaf41bacd646161e05f6",
- measurementId: "G-WNZZCXNTQB"
+ appId: "1:892808651587:web:55eaf41bacd646161e05f6"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.database();
 
-let loginMode = false;
+let currentUser = null;
+let currentProfile = {};
+let isAdmin = false;
+let allMatches = {};
+let selectedMode = "All";
 
-window.switchMode = function(){
- loginMode = !loginMode;
+function el(id){return document.getElementById(id)}
+function message(id,text){el(id).textContent=text}
 
- document.getElementById("formTitle").textContent =
- loginMode ? "LOGIN" : "CREATE ACCOUNT";
+function showTab(name){
+ ["home","matches","results","profile","admin"].forEach(t=>{
+  el("tab-"+t).classList.add("hidden");
+ });
+ el("tab-"+name).classList.remove("hidden");
+ if(name==="profile") loadProfile();
+ if(name==="results") loadResults();
+ if(name==="admin") loadAdminMatches();
+}
 
- document.getElementById("mainBtn").textContent =
- loginMode ? "LOGIN" : "REGISTER";
+function filterMode(mode){
+ selectedMode=mode;
+ el("matchHeading").textContent=mode==="All"?"All Tournaments":mode;
+ showTab("matches");
+ renderMatches();
+}
 
- document.getElementById("switchBtn").textContent =
- loginMode
- ? "New user? REGISTER"
- : "Already have an account? LOGIN";
+async function registerUser(){
+ const email=el("email").value.trim();
+ const password=el("password").value;
+ const name=el("ffName").value.trim();
+ const state=el("state").value.trim();
+ const city=el("city").value.trim();
 
- document.getElementById("message").textContent = "";
-};
-
-window.submitAuth = async function(){
-
- const email = document.getElementById("email").value.trim();
- const password = document.getElementById("password").value;
-
- const message = document.getElementById("message");
-
- if(!email || !password){
-  message.textContent = "Enter email and password.";
+ if(!email||!password||!name||!state||!city){
+  message("authMessage","Please fill all fields.");
   return;
  }
-
- if(password.length < 6){
-  message.textContent = "Password must be at least 6 characters.";
+ if(password.length<6){
+  message("authMessage","Password must be at least 6 characters.");
   return;
  }
-
  try{
-  if(loginMode){
-   await signInWithEmailAndPassword(auth,email,password);
-  }else{
-   await createUserWithEmailAndPassword(auth,email,password);
-  }
-
-  message.textContent = "Success!";
-
- }catch(error){
-  message.textContent = error.message;
+  const result=await auth.createUserWithEmailAndPassword(email,password);
+  await db.ref("users/"+result.user.uid).set({
+   ffName:name,state:state,city:city,createdAt:Date.now()
+  });
+  message("authMessage","Registration successful.");
+ }catch(e){
+  message("authMessage",e.message);
  }
-};
+}
 
-onAuthStateChanged(auth,(user)=>{
- if(user){
-  document.getElementById("loginPage").classList.add("hidden");
-  document.getElementById("homePage").classList.remove("hidden");
- }else{
-  document.getElementById("loginPage").classList.remove("hidden");
-  document.getElementById("homePage").classList.add("hidden");
+async function loginUser(){
+ const email=el("email").value.trim();
+ const password=el("password").value;
+ if(!email||!password){
+  message("authMessage","Enter email and password.");
+  return;
+ }
+ try{
+  await auth.signInWithEmailAndPassword(email,password);
+ }catch(e){
+  message("authMessage",e.message);
+ }
+}
+
+async function logoutUser(){
+ await auth.signOut();
+}
+
+auth.onAuthStateChanged(async user=>{
+ currentUser=user;
+ if(!user){
+  el("authSection").classList.remove("hidden");
+  el("appSection").classList.add("hidden");
+  return;
+ }
+ try{
+  const snap=await db.ref("users/"+user.uid).once("value");
+  currentProfile=snap.val()||{};
+  if(!currentProfile.ffName){
+   await auth.signOut();
+   message("authMessage","Profile not found. Please register again.");
+   return;
+  }
+  const adminSnap=await db.ref("admins/"+user.uid).once("value");
+  isAdmin=adminSnap.val()===true;
+
+  el("authSection").classList.add("hidden");
+  el("appSection").classList.remove("hidden");
+  el("welcome").textContent="Welcome, "+currentProfile.ffName;
+  el("userInfo").textContent=currentProfile.city+", "+currentProfile.state;
+  el("adminTabButton").classList.toggle("hidden",!isAdmin);
+
+  showTab("home");
+  listenMatches();
+ }catch(e){
+  message("authMessage",e.message);
  }
 });
 
-window.logout = async function(){
- await signOut(auth);
-};
+function listenMatches(){
+ db.ref("matches").on("value",snap=>{
+  allMatches=snap.val()||{};
+  renderMatches();
+  renderHomeMatches();
+  if(isAdmin)loadAdminMatches();
+ });
+}
 
+function safeText(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function renderHomeMatches(){
+ const list=Object.entries(allMatches)
+  .filter(([id,m])=>m.status!=="cancelled")
+  .slice(0,5);
+ el("homeMatches").innerHTML=list.length?
+ list.map(([id,m])=>matchCard(id,m)).join(""):"No tournaments available yet.";
+}
+
+function renderMatches(){
+ const list=Object.entries(allMatches)
+  .filter(([id,m])=>m.status!=="cancelled")
+  .filter(([id,m])=>selectedMode==="All"||m.mode===selectedMode);
+ el("matchList").innerHTML=list.length?
+ list.map(([id,m])=>matchCard(id,m)).join(""):"No tournaments available in this mode.";
+}
+
+function matchCard(id,m){
+ const joined=m.joinedCount||0;
+ const max=Number(m.maxPlayers)||0;
+ const percent=max?Math.min(100,joined/max*100):0;
+ const time=m.startTime?new Date(m.startTime).toLocaleString():"Not announced";
+ return `
+ <div class="card">
+  <h3 class="match-title">${safeText(m.title)}</h3>
+  <p class="tag">${safeText(m.mode)} | ${safeText(m.map||"Map not set")}</p>
+  <p>Players: ${joined} / ${max||"Not set"}</p>
+  <div class="progress"><div style="width:${percent}%"></div></div>
+  <p class="small">Start: ${safeText(time)}</p>
+  <p class="small">Entry: FREE</p>
+  <p class="small">Status: ${safeText(m.status||"upcoming")}</p>
+  <button onclick="joinMatch('${id}')">JOIN FREE</button>
+  <button class="secondary" onclick="showRoom('${id}')">ROOM DETAILS</button>
+  <div id="room-${id}" class="small"></div>
+ </div>`;
+}
+
+async function joinMatch(matchId){
+ if(!currentUser)return alert("Please login first.");
+ try{
+  const matchSnap=await db.ref("matches/"+matchId).once("value");
+  const m=matchSnap.val();
+  if(!m)return alert("Tournament not found.");
+  if(m.status==="cancelled"||m.status==="completed")return alert("This tournament is closed.");
+  const old=await db.ref("joins/"+matchId+"/"+currentUser.uid).once("value");
+  if(old.exists())return alert("You have already joined this tournament.");
+  const max=Number(m.maxPlayers)||0;
+  const count=Number(m.joinedCount)||0;
+  if(max>0&&count>=max)return alert("Tournament is full.");
+
+  await db.ref("joins/"+matchId+"/"+currentUser.uid).set({
+   ffName:currentProfile.ffName,
+   joinedAt:Date.now()
+  });
+  await db.ref("matches/"+matchId+"/joinedCount").transaction(n=>(Number(n)||0)+1);
+  alert("Joined successfully!");
+ }catch(e){
+  alert("Join error: "+e.message);
+ }
+}
+
+async function showRoom(matchId){
+ const box=el("room-"+matchId);
+ const m=allMatches[matchId];
+ if(!m)return;
+ if(m.status!=="room_open"){
+  box.textContent="Room details are not available yet.";
+  return;
+ }
+ const joined=await db.ref("joins/"+matchId+"/"+currentUser.uid).once("value");
+ if(!joined.exists()){
+  box.textContent="Join this tournament to view room details.";
+  return;
+ }
+ box.innerHTML="Room ID: "+safeText(m.roomId||"Not added")+
+ "<br>Password: "+safeText(m.roomPassword||"Not added");
+}
+
+async function loadProfile(){
+ el("profileDetails").innerHTML=
+ "<b>Free Fire Name:</b> "+safeText(currentProfile.ffName)+
+ "<br><b>State:</b> "+safeText(currentProfile.state)+
+ "<br><b>City:</b> "+safeText(currentProfile.city)+
+ "<br><b>Email:</b> "+safeText(currentUser.email||"");
+
+ const snap=await db.ref("joins").once("value");
+ const data=snap.val()||{};
+ let html="";
+ for(const [matchId,players] of Object.entries(data)){
+  if(players&&players[currentUser.uid]){
+   const m=allMatches[matchId]||{};
+   html+="<p>"+safeText(m.title||matchId)+" — Joined</p>";
+  }
+ }
+ el("myJoins").innerHTML=html||"You have not joined any tournament yet.";
+}
+
+async function loadResults(){
+ const snap=await db.ref("results").once("value");
+ const data=snap.val()||{};
+ const list=Object.entries(data).reverse();
+ el("resultsList").innerHTML=list.length?
+ list.map(([id,r])=>`
+ <div class="card">
+  <h3>${safeText(r.matchTitle||"Tournament Result")}</h3>
+  <p class="gold">Winner: ${safeText(r.winner||"Not announced")}</p>
+  <p class="small">${safeText(r.note||"")}</p>
+ </div>`).join(""):"No results published yet.";
+}
+
+function checkAdmin(){
+ if(!isAdmin)throw new Error("Admin permission required.");
+}
+
+async function createMatch(){
+ try{
+  checkAdmin();
+  const title=el("newTitle").value.trim();
+  const mode=el("newMode").value;
+  const map=el("newMap").value.trim();
+  const max=Number(el("newPlayers").value);
+  const time=el("newTime").value;
+  if(!title||!map||!max||max<2||max>100||!time){
+   return alert("Please fill all tournament details correctly.");
+  }
+  const ref=db.ref("matches").push();
+  await ref.set({
+   title,mode,map,maxPlayers:max,joinedCount:0,
+   startTime:new Date(time).getTime(),
+   status:"upcoming",createdAt:Date.now()
+  });
+  alert("Tournament created.");
+  ["newTitle","newMap","newPlayers","newTime"].forEach(id=>el(id).value="");
+ }catch(e){alert(e.message);}
+}
+
+async function loadAdminMatches(){
+ if(!isAdmin)return;
+ const snap=await db.ref("matches").once("value");
+ const data=snap.val()||{};
+ const list=Object.entries(data);
+ el("adminMatches").innerHTML=list.length?list.map(([id,m])=>`
+ <div class="card">
+  <b>${safeText(m.title)}</b>
+  <p class="small">ID: ${safeText(id)}</p>
+  <p class="small">Players: ${Number(m.joinedCount)||0} / ${Number(m.maxPlayers)||0}</p>
+  <input id="rid-${id}" placeholder="Room ID" value="${safeText(m.roomId||"")}">
+  <input id="rpw-${id}" placeholder="Room Password" value="${safeText(m.roomPassword||"")}">
+  <select id="status-${id}">
+   <option value="upcoming" ${m.status==="upcoming"?"selected":""}>Upcoming</option>
+   <option value="room_open" ${m.status==="room_open"?"selected":""}>Room Open</option>
+   <option value="completed" ${m.status==="completed"?"selected":""}>Completed</option>
+   <option value="cancelled" ${m.status==="cancelled"?"selected":""}>Cancelled</option>
+  </select>
+  <button onclick="updateMatch('${id}')">SAVE MATCH</button>
+ </div>`).join(""):"No tournaments created.";
+}
+
+async function updateMatch(id){
+ try{
+  checkAdmin();
+  await db.ref("matches/"+id).update({
+   roomId:el("rid-"+id).value.trim(),
+   roomPassword:el("rpw-"+id).value.trim(),
+   status:el("status-"+id).value
+  });
+  alert("Tournament updated.");
+ }catch(e){alert(e.message);}
+}
+
+async function publishResult(){
+ try{
+  checkAdmin();
+  const id=el("resultMatchId").value.trim();
+  const winner=el("resultWinner").value.trim();
+  const note=el("resultNote").value.trim();
+  if(!id||!winner)return alert("Enter tournament ID and winner name.");
+  const snap=await db.ref("matches/"+id).once("value");
+  if(!snap.exists())return alert("Tournament ID not found.");
+  await db.ref("results").push({
+   matchId:id,matchTitle:snap.val().title,
+   winner,note,createdAt:Date.now()
+  });
+  await db.ref("matches/"+id+"/status").set("completed");
+  alert("Result published.");
+  el("resultMatchId").value="";
+  el("resultWinner").value="";
+  el("resultNote").value="";
+ }catch(e){alert(e.message);}
+}
 </script>
 </body>
 </html>
-
-
-
-
-
