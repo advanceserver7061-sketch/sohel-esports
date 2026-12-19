@@ -10,260 +10,349 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090611;color:white;font-family:Arial}
-header{background:#160c25;padding:18px;text-align:center;border-bottom:2px solid #a34cff}
-h1{color:#d8a5ff;margin:4px}
-main{max-width:650px;margin:auto;padding:15px}
-.card{background:#1b1029;padding:17px;margin:13px 0;border-radius:13px;border:1px solid #42245f}
-input{width:100%;padding:13px;margin:7px 0;background:#100b18;color:white;border:1px solid #654080;border-radius:8px}
-button{padding:12px;border:0;border-radius:8px;background:#963ee0;color:white;font-weight:bold;margin:5px 0;cursor:pointer}
-.wide{width:100%}
-.gold{color:#ffd45c}
-.small{font-size:13px;color:#c8b9d6}
-.hidden{display:none}
-.row{display:flex;gap:8px;flex-wrap:wrap}
+body{margin:0;background:#07030d;color:white;font-family:Arial}
+header{background:#150724;border-bottom:2px solid #982cff;padding:15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.logo{font-size:20px;font-weight:bold;color:#d99cff}
+.coin{background:#8123db;padding:10px 15px;border-radius:25px}
+main{max-width:720px;margin:auto;padding:12px 12px 90px}
+.hidden{display:none!important}
+.panel{background:#1b0b2a;border:1px solid #66308d;border-radius:13px;padding:14px;margin:12px 0}
+input,select{width:100%;padding:12px;margin:7px 0;background:#0b0711;color:white;border:1px solid #76459b;border-radius:8px}
+button{background:#8a24e8;color:white;border:0;border-radius:8px;padding:11px;font-weight:bold;cursor:pointer}
+.full{width:100%;margin-top:7px}
+.gray{background:#382344}
+.row{display:flex;gap:8px}
 .row button{flex:1}
-.item{background:#100b18;padding:12px;margin:8px 0;border-radius:8px;overflow-wrap:anywhere}
-.good{color:#72efae}.bad{color:#ff7979}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{border:2px solid #902aff;border-radius:12px;overflow:hidden;background:#190925;cursor:pointer}
+.mode img{width:100%;height:145px;object-fit:cover}
+.mode b{display:block;padding:10px}
+.title{color:#c36aff;font-weight:bold;margin:20px 3px 8px}
+.notice{background:#23083c;border:2px solid #9228f0;padding:13px;border-radius:10px}
+.hero{width:100%;height:130px;object-fit:cover;border-radius:12px}
+.muted{color:#bca8ca;font-size:12px}
+.tile{background:#0d0714;border:1px solid #502c69;padding:12px;border-radius:9px;margin:8px 0}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#1c0730;border:2px solid #9228f0;border-radius:18px 18px 0 0;display:flex;justify-content:space-around;padding:8px 2px;z-index:6}
+.tabs button{background:transparent;padding:7px 3px;font-size:18px;color:#d5b7eb}
+.tabs span{display:block;font-size:10px}
+.tabs .active{color:#e49aff}
 </style>
 </head>
 <body>
 <header>
-<h1>SOHEL ESPORTS</h1>
-<p>Free Fire Demo Tournament</p>
+<div class="logo">SOHEL ESPORTS</div>
+<div class="coin">🪙 <span id="coins">0</span></div>
 </header>
 <main>
 
-<section id="authSection" class="card">
-<h2>Login / Register</h2>
-<input id="email" type="email" placeholder="Email address">
-<input id="password" type="password" placeholder="Password">
+<section id="loginBox" class="panel">
+<h2>LOGIN / REGISTER</h2>
+<input id="email" type="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password (6+ characters)">
 <div class="row">
-<button onclick="login()">Login</button>
-<button onclick="register()">Register</button>
+<button onclick="login()">LOGIN</button>
+<button onclick="register()">REGISTER</button>
 </div>
-<p id="authMessage" class="small"></p>
+<p id="loginMsg" class="muted"></p>
 </section>
 
-<section id="appSection" class="hidden">
-<div class="card">
-<h2>Welcome, <span id="playerEmail"></span></h2>
-<p>Demo Coin Balance</p>
-<h1 class="gold"><span id="balance">0</span> Coins</h1>
-<button onclick="logout()">Logout</button>
+<section id="app" class="hidden">
+<div id="home" class="page">
+<div class="panel">
+<b id="welcome">Welcome Player</b>
+<p id="emailText" class="muted"></p>
+<button class="gray" onclick="logout()">Logout</button>
+</div>
+<div class="notice">📢 SOHEL ESPORTS — OFFICIAL RULES</div>
+<div class="title">IMPORTANT 🔴</div>
+<img class="hero" src="images/full-map.jpg">
+<div class="grid">
+<div class="panel" onclick="showPage('wallet')">🎧 Support</div>
+<div class="panel" onclick="showPage('wallet')">💬 Community</div>
+<div class="panel" onclick="showPage('results')">🏆 Results</div>
+<div class="panel" onclick="showPage('wallet')">🪙 My Wallet</div>
+</div>
+<div class="title">EXCLUSIVE LIVE</div>
+<div class="grid">
+<div class="mode" onclick="modeFilter('Full Map')"><img src="images/full-map.jpg"><b>FULL MAP ▶</b></div>
+<div class="mode" onclick="modeFilter('Clash Squad')"><img src="images/clash-squad.jpg"><b>CLASH SQUAD ▶</b></div>
+<div class="mode" onclick="modeFilter('Lone Wolf 1v1')"><img src="images/lone-wolf-1v1.jpg"><b>LONE WOLF 1V1 ▶</b></div>
+<div class="mode" onclick="modeFilter('Lone Wolf 2v2')"><img src="images/lone-wolf-2v2.jpg"><b>LONE WOLF 2V2 ▶</b></div>
+</div>
+<div class="title">UPCOMING TOURNAMENTS</div>
+<div id="homeMatches"></div>
 </div>
 
-<div class="card">
-<h2>My Demo Wallet</h2>
-<p class="small">Coins have no cash value. No bank, UPI or real-money withdrawal.</p>
+<div id="tournaments" class="page hidden">
+<h2>UPCOMING TOURNAMENTS</h2><div id="matchList"></div>
+</div>
+<div id="mymatches" class="page hidden">
+<h2>MY MATCHES</h2><div id="myList"></div>
+</div>
+<div id="results" class="page hidden">
+<h2>TOURNAMENT RESULTS</h2><div id="resultList"></div>
+</div>
+
+<div id="wallet" class="page hidden">
+<h2>MY DEMO WALLET</h2>
+<div class="panel"><h1>🪙 <span id="walletCoins">0</span></h1>
+<p class="muted">Demo coins have no cash value.</p></div>
+<div class="panel">
 <h3>Add Demo Coins</h3>
-<input id="addAmount" type="number" min="1" max="500" placeholder="Coins requested">
-<button class="wide" onclick="sendRequest('ADD_DEMO')">Send Add Request</button>
+<input id="addAmount" type="number" placeholder="Coin amount">
+<button class="full" onclick="coinRequest('ADD_DEMO')">SEND ADD REQUEST</button>
 <hr>
 <h3>Withdraw Demo Coins</h3>
-<input id="withdrawAmount" type="number" min="1" placeholder="Demo coins requested">
-<button class="wide" onclick="sendRequest('WITHDRAW_DEMO')">Send Demo Withdraw Request</button>
-<p class="small">Withdrawal means removing demo coins from your game wallet after Admin approval. It never pays money.</p>
+<input id="withdrawAmount" type="number" placeholder="Coin amount">
+<button class="full" onclick="coinRequest('WITHDRAW_DEMO')">SEND DEMO WITHDRAW REQUEST</button>
+<p class="muted">No real-money payout, bank or UPI transfer.</p>
+</div>
+<h3>Transaction History</h3><div id="history"></div>
+<h3>My Requests</h3><div id="myRequests"></div>
 </div>
 
-<div class="card">
-<h2>My Transaction History</h2>
-<div id="history">Loading...</div>
+<div id="profile" class="page hidden">
+<h2>MY PROFILE</h2>
+<div class="panel">
+<input id="ffName" placeholder="Free Fire Name">
+<input id="state" placeholder="State">
+<input id="city" placeholder="City">
+<input id="level" type="number" placeholder="Free Fire Level (minimum 40)">
+<button class="full" onclick="saveProfile()">SAVE PROFILE</button>
+<p class="muted" id="profileMsg"></p>
+</div>
 </div>
 
-<div id="adminSection" class="card hidden">
-<h2 class="gold">Admin Coin Control</h2>
-<p class="small">Review player requests. Approval changes demo coin balances only.</p>
-<button onclick="loadAdminRequests()">Refresh Requests</button>
-<div id="adminRequests">Loading...</div>
+<div id="admin" class="page hidden">
+<h2>ADMIN PANEL</h2>
+<div class="panel">
+<h3>Create Tournament</h3>
+<input id="mtitle" placeholder="Tournament name">
+<select id="mmode">
+<option>Full Map</option><option>Clash Squad</option>
+<option>Lone Wolf 1v1</option><option>Lone Wolf 2v2</option>
+</select>
+<input id="mdate" type="datetime-local">
+<input id="mslots" type="number" placeholder="Player slots">
+<input id="mfee" type="number" placeholder="Demo coin entry">
+<button class="full" onclick="createMatch()">CREATE MATCH</button>
+</div>
+<div class="panel"><h3>Coin Requests</h3><div id="adminRequests"></div></div>
+<div class="panel">
+<h3>Player Verification / Ban</h3>
+<input id="playerUid" placeholder="Player UID">
+<button onclick="verifyPlayer()">VERIFY LEVEL</button>
+<button onclick="banPlayer(true)">BAN PLAYER</button>
+<button class="gray" onclick="banPlayer(false)">UNBAN</button>
+</div>
+<div class="panel"><h3>Manage Tournaments</h3><div id="adminMatches"></div></div>
 </div>
 </section>
 </main>
 
+<nav id="nav" class="tabs hidden">
+<button data-p="home" class="active" onclick="showPage('home')">⌂<span>Home</span></button>
+<button data-p="tournaments" onclick="showPage('tournaments')">⚔<span>Matches</span></button>
+<button data-p="mymatches" onclick="showPage('mymatches')">★<span>My Matches</span></button>
+<button data-p="results" onclick="showPage('results')">🏆<span>Results</span></button>
+<button data-p="wallet" onclick="showPage('wallet')">🪙<span>Wallet</span></button>
+<button data-p="profile" onclick="showPage('profile')">♙<span>Profile</span></button>
+</nav>
+
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyAUdCVcmKVbs8RO8kX_anN70SHh1Items0",
-  authDomain: "sohel-esports.firebaseapp.com",
-  databaseURL: "https://sohel-esports-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "sohel-esports",
-  appId: "1:892808651587:web:55eaf41bacd646161e05f6"
+const firebaseConfig={
+apiKey:"AIzaSyAUdCVcmKVbs8RO8kX_anN70SHh1Items0",
+authDomain:"sohel-esports.firebaseapp.com",
+databaseURL:"https://sohel-esports-default-rtdb.asia-southeast1.firebasedatabase.app",
+projectId:"sohel-esports",
+appId:"1:892808651587:web:55eaf41bacd646161e05f6"
 };
-
 firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.database();
-const ADMIN_UID = "VPoqzBUrAkhF18mp7XLkff8myR22";
-let currentUser = null;
-let currentBalance = 0;
-
-function msg(t){document.getElementById("authMessage").textContent=t}
+const auth=firebase.auth(),db=firebase.database();
+const ADMIN_UID="VPoqzBUrAkhF18mp7XLkff8myR22";
+let me=null,balance=0,matches={};
+const $=id=>document.getElementById(id);
+const isAdmin=()=>me&&me.uid===ADMIN_UID;
 
 async function register(){
-  const email=document.getElementById("email").value.trim();
-  const password=document.getElementById("password").value;
-  if(!email || password.length<6){msg("Email aur kam se kam 6 character password dalo.");return}
-  try{
-    const result=await auth.createUserWithEmailAndPassword(email,password);
-    await initializeWallet(result.user);
-    msg("Registration successful!");
-  }catch(e){msg(e.message)}
+try{
+let e=$("email").value.trim(),p=$("password").value;
+if(p.length<6)throw Error("Password must be 6+ characters");
+let c=await auth.createUserWithEmailAndPassword(e,p);
+await db.ref("users/"+c.user.uid).set({email:e,ffName:"",state:"",city:"",ffLevel:0,levelVerified:false,banned:false});
+let t=await db.ref("coins/"+c.user.uid).transaction(v=>v===null?500:undefined);
+if(t.committed)await addTx(c.user.uid,"WELCOME",500);
+}catch(e){$("loginMsg").textContent=e.message}
 }
+async function login(){try{await auth.signInWithEmailAndPassword($("email").value.trim(),$("password").value)}catch(e){$("loginMsg").textContent=e.message}}
+function logout(){auth.signOut()}
+async function addTx(uid,type,amount){await db.ref("transactions/"+uid).push({type,amount,status:"Successful",createdAt:Date.now()})}
 
-async function login(){
-  const email=document.getElementById("email").value.trim();
-  const password=document.getElementById("password").value;
-  try{
-    await auth.signInWithEmailAndPassword(email,password);
-  }catch(e){msg(e.message)}
-}
-
-async function logout(){await auth.signOut()}
-
-async function initializeWallet(user){
-  const coinRef=db.ref("coins/"+user.uid);
-  const result=await coinRef.transaction(value=>value===null?500:undefined);
-  if(result.committed && result.snapshot.val()===500){
-    await db.ref("transactions/"+user.uid+"/welcome").set({
-      type:"WELCOME",
-      amount:500,
-      status:"Successful",
-      createdAt:Date.now()
-    });
-  }
-}
-
-auth.onAuthStateChanged(async user=>{
-  currentUser=user;
-  document.getElementById("authSection").classList.toggle("hidden",!!user);
-  document.getElementById("appSection").classList.toggle("hidden",!user);
-  if(!user)return;
-  document.getElementById("playerEmail").textContent=user.email||"Player";
-  try{
-    await initializeWallet(user);
-    listenWallet();
-    if(user.uid===ADMIN_UID){
-      document.getElementById("adminSection").classList.remove("hidden");
-      loadAdminRequests();
-    }
-  }catch(e){alert("Wallet error: "+e.message)}
+auth.onAuthStateChanged(async u=>{
+me=u;
+$("loginBox").classList.toggle("hidden",!!u);
+$("app").classList.toggle("hidden",!u);
+$("nav").classList.toggle("hidden",!u);
+if(!u)return;
+$("emailText").textContent=u.email;
+try{
+let p=(await db.ref("users/"+u.uid).once("value")).val()||{};
+$("welcome").textContent=p.ffName||u.email;
+$("ffName").value=p.ffName||"";
+$("state").value=p.state||"";
+$("city").value=p.city||"";
+$("level").value=p.ffLevel||"";
+let t=await db.ref("coins/"+u.uid).transaction(v=>v===null?500:undefined);
+if(t.committed)await addTx(u.uid,"WELCOME",500);
+if(isAdmin())showAdminButton();
+listenWallet();loadMatches();
+}catch(e){alert(e.message)}
 });
-
+function showAdminButton(){
+let n=document.createElement("button");
+n.textContent="ADMIN";
+n.onclick=()=>showPage("admin");
+$("nav").append(n);
+}
 function listenWallet(){
-  db.ref("coins/"+currentUser.uid).on("value",s=>{
-    currentBalance=s.val()||0;
-    document.getElementById("balance").textContent=currentBalance;
-  });
-  db.ref("transactions/"+currentUser.uid).on("value",s=>{
-    const box=document.getElementById("history");
-    box.innerHTML="";
-    if(!s.exists()){box.textContent="No transactions yet.";return}
-    const list=[];
-    s.forEach(x=>list.push({id:x.key,...x.val()}));
-    list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-    list.forEach(t=>{
-      const d=document.createElement("div");
-      d.className="item";
-      d.textContent=t.type+" | "+t.amount+" coins | "+t.status;
-      box.appendChild(d);
-    });
-  });
+db.ref("coins/"+me.uid).on("value",s=>{
+balance=s.val()||0;$("coins").textContent=balance;$("walletCoins").textContent=balance;
+});
+db.ref("transactions/"+me.uid).on("value",s=>{
+$("history").innerHTML="";
+s.forEach(x=>{let t=x.val(),d=document.createElement("div");d.className="tile";d.textContent=t.type+" · "+t.amount+" coins · "+t.status;$("history").prepend(d)});
+});
+db.ref("coinRequests").orderByChild("uid").equalTo(me.uid).on("value",s=>renderRequests("myRequests",s,false));
 }
-
-async function sendRequest(type){
-  if(!currentUser)return alert("Login first");
-  const field=type==="ADD_DEMO"?"addAmount":"withdrawAmount";
-  const amount=Number(document.getElementById(field).value);
-  if(!Number.isInteger(amount)||amount<1||amount>5000){
-    alert("1 se 5000 ke beech valid coin amount dalo.");return;
-  }
-  if(type==="WITHDRAW_DEMO" && amount>currentBalance){
-    alert("Tumhare paas itne demo coins nahi hain.");return;
-  }
-  try{
-    const ref=db.ref("coinRequests").push();
-    await ref.set({
-      uid:currentUser.uid,
-      email:currentUser.email||"",
-      type:type,
-      amount:amount,
-      status:"Pending",
-      createdAt:Date.now()
-    });
-    document.getElementById(field).value="";
-    alert("Request Admin ko bhej di gayi hai.");
-  }catch(e){alert("Request failed: "+e.message)}
+async function coinRequest(type){
+let field=type==="ADD_DEMO"?"addAmount":"withdrawAmount",n=Number($(field).value);
+if(!Number.isInteger(n)||n<1||n>5000)return alert("Enter 1–5000 coins");
+if(type==="WITHDRAW_DEMO"&&n>balance)return alert("Insufficient demo coins");
+try{
+await db.ref("coinRequests").push({uid:me.uid,email:me.email,type,amount:n,status:"Pending",createdAt:Date.now()});
+$(field).value="";alert("Request sent to Admin");
+}catch(e){alert(e.message)}
 }
-
-async function loadAdminRequests(){
-  if(!currentUser||currentUser.uid!==ADMIN_UID)return;
-  const box=document.getElementById("adminRequests");
-  box.textContent="Loading requests...";
-  try{
-    const snap=await db.ref("coinRequests").once("value");
-    box.innerHTML="";
-    if(!snap.exists()){box.textContent="No requests.";return}
-    const arr=[];
-    snap.forEach(x=>arr.push({id:x.key,...x.val()}));
-    arr.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-    arr.forEach(r=>{
-      const d=document.createElement("div");
-      d.className="item";
-      const info=document.createElement("p");
-      info.textContent=r.email+" | "+r.type+" | "+r.amount+" coins | "+r.status;
-      d.appendChild(info);
-      if(r.status==="Pending"){
-        const yes=document.createElement("button");
-        yes.textContent="Approve";
-        yes.onclick=()=>reviewRequest(r.id,true);
-        const no=document.createElement("button");
-        no.textContent="Reject";
-        no.onclick=()=>reviewRequest(r.id,false);
-        d.append(yes,no);
-      }
-      box.appendChild(d);
-    });
-  }catch(e){box.textContent="Error: "+e.message}
+function renderRequests(id,s,admin){
+$(id).innerHTML="";
+if(!s.exists()){$(id).textContent="No requests";return}
+s.forEach(x=>{
+let r=x.val(),d=document.createElement("div");d.className="tile";
+d.textContent=(r.email||r.uid)+" · "+r.type+" · "+r.amount+" · "+r.status;
+if(admin&&r.status==="Pending"){
+let a=document.createElement("button");a.textContent="Approve";a.onclick=()=>reviewRequest(x.key,true);
+let b=document.createElement("button");b.textContent="Reject";b.onclick=()=>reviewRequest(x.key,false);d.append(a,b);
 }
-
+$(id).append(d);
+});
+}
 async function reviewRequest(id,approve){
-  if(!currentUser||currentUser.uid!==ADMIN_UID)return;
-  const reqRef=db.ref("coinRequests/"+id);
-  try{
-    const snap=await reqRef.once("value");
-    if(!snap.exists())throw new Error("Request not found");
-    const r=snap.val();
-    if(r.status!=="Pending")throw new Error("Already reviewed");
-    const coinRef=db.ref("coins/"+r.uid);
-    const coinSnap=await coinRef.once("value");
-    const oldBalance=coinSnap.val()||0;
-    let newBalance=oldBalance;
-    let status=approve?"Approved":"Rejected";
-    if(approve){
-      if(r.type==="ADD_DEMO")newBalance=oldBalance+r.amount;
-      else if(r.type==="WITHDRAW_DEMO"){
-        if(r.amount>oldBalance)throw new Error("Player ke paas enough demo coins nahi hain");
-        newBalance=oldBalance-r.amount;
-      }else throw new Error("Invalid request type");
-    }
-    const updates={};
-    updates["coinRequests/"+id+"/status"]=status;
-    updates["coinRequests/"+id+"/reviewedAt"]=Date.now();
-    updates["coinRequests/"+id+"/reviewedBy"]=currentUser.uid;
-    if(approve){
-      updates["coins/"+r.uid]=newBalance;
-      const txRef=db.ref("transactions/"+r.uid).push();
-      updates["transactions/"+r.uid+"/"+txRef.key]={
-        type:r.type,
-        amount:r.amount,
-        status:"Successful",
-        createdAt:Date.now(),
-        requestId:id
-      };
-    }
-    await db.ref().update(updates);
-    alert("Request "+status);
-    loadAdminRequests();
-  }catch(e){alert("Review failed: "+e.message)}
+if(!isAdmin())return;
+try{
+let r=(await db.ref("coinRequests/"+id).once("value")).val();
+if(!r||r.status!=="Pending")throw Error("Already reviewed");
+let ref=db.ref("coins/"+r.uid),s=await ref.once("value"),n=s.val()||0;
+if(approve){
+if(r.type==="ADD_DEMO")n+=r.amount;
+else if(r.type==="WITHDRAW_DEMO"){if(r.amount>n)throw Error("Not enough coins");n-=r.amount}
+else throw Error("Invalid request");
+await ref.set(n);await addTx(r.uid,r.type,r.amount);
+}
+await db.ref("coinRequests/"+id).update({status:approve?"Approved":"Rejected",reviewedAt:Date.now()});
+loadAdmin();
+}catch(e){alert(e.message)}
+}
+async function saveProfile(){
+let l=Number($("level").value);
+if(!Number.isInteger(l)||l<40)return $("profileMsg").textContent="Minimum level 40 required";
+try{
+await db.ref("users/"+me.uid).update({ffName:$("ffName").value.trim(),state:$("state").value.trim(),city:$("city").value.trim(),ffLevel:l});
+$("profileMsg").textContent="Saved. Admin verification pending.";
+}catch(e){$("profileMsg").textContent=e.message}
+}
+function showPage(p){
+document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
+$(p).classList.remove("hidden");
+document.querySelectorAll(".tabs button[data-p]").forEach(x=>x.classList.toggle("active",x.dataset.p===p));
+if(["tournaments","mymatches","results"].includes(p))loadMatches();
+if(p==="admin"&&isAdmin())loadAdmin();
+}
+function modeFilter(m){showPage("tournaments");loadMatches(m)}
+async function loadMatches(filter){
+try{matches=(await db.ref("matches").once("value")).val()||{};renderMatches(filter);renderMyMatches();renderResults()}catch(e){console.log(e)}
+}
+function card(id,m){
+let d=document.createElement("div");d.className="tile";
+let p=document.createElement("p");
+p.textContent=(m.title||m.mode)+" · "+m.mode+" · "+(m.date||"Date not set")+" · Slots "+(m.joinedCount||0)+"/"+m.slots+" · "+m.fee+" demo coins";
+d.append(p);
+if(m.status==="Cancelled")d.append("Cancelled");
+else{let b=document.createElement("button");b.textContent="JOIN TOURNAMENT";b.onclick=()=>joinMatch(id,m);d.append(b)}
+return d;
+}
+function renderMatches(filter){
+$("matchList").innerHTML="";$("homeMatches").innerHTML="";
+Object.entries(matches).forEach(([id,m])=>{
+if(filter&&m.mode!==filter)return;if(m.status==="Cancelled")return;
+$("matchList").append(card(id,m));$("homeMatches").append(card(id,m));
+});
+if(!$("matchList").children.length)$("matchList").textContent="No upcoming tournaments";
+}
+async function joinMatch(id,m){
+try{
+let u=(await db.ref("users/"+me.uid).once("value")).val()||{};
+if(u.banned)throw Error("Account banned");
+if(Number(u.ffLevel)<40||u.levelVerified!==true)throw Error("Level 40+ Admin verification required");
+if((await db.ref("joins/"+id+"/"+me.uid).once("value")).exists())throw Error("Already joined");
+if((m.joinedCount||0)>=(m.slots||0))throw Error("Tournament full");
+if(balance<(m.fee||0))throw Error("Insufficient demo coins");
+let tx=await db.ref("coins/"+me.uid).transaction(v=>(v||0)>=m.fee?(v||0)-m.fee:undefined);
+if(!tx.committed)throw Error("Coin balance changed");
+await db.ref("joins/"+id+"/"+me.uid).set({uid:me.uid,joinedAt:Date.now()});
+await db.ref("matches/"+id+"/joinedCount").transaction(v=>(v||0)+1);
+await addTx(me.uid,"TOURNAMENT_JOIN",m.fee||0);
+alert("Tournament joined");loadMatches();
+}catch(e){alert(e.message)}
+}
+async function renderMyMatches(){
+$("myList").innerHTML="";
+for(let [id,m] of Object.entries(matches)){
+if((await db.ref("joins/"+id+"/"+me.uid).once("value")).exists())$("myList").append(card(id,m));
+}
+if(!$("myList").children.length)$("myList").textContent="No joined matches";
+}
+function renderResults(){
+$("resultList").innerHTML="";
+db.ref("results").once("value").then(s=>{
+if(!s.exists()){$("resultList").textContent="No results yet";return}
+s.forEach(x=>{let r=x.val(),d=document.createElement("div");d.className="tile";d.textContent=(r.title||"Tournament")+" · Winner: "+r.winner;$("resultList").append(d)});
+});
+}
+async function createMatch(){
+if(!isAdmin())return;
+let title=$("mtitle").value.trim(),mode=$("mmode").value,date=$("mdate").value,slots=Number($("mslots").value),fee=Number($("mfee").value);
+if(!title||slots<2||!Number.isInteger(slots)||fee<0||!Number.isInteger(fee))return alert("Check match details");
+await db.ref("matches").push({title,mode,date,slots,fee,joinedCount:0,status:"Open",createdAt:Date.now()});
+alert("Tournament created");loadMatches();loadAdmin();
+}
+async function verifyPlayer(){
+if(!isAdmin())return;let uid=$("playerUid").value.trim();if(!uid)return alert("Player UID required");
+await db.ref("users/"+uid+"/levelVerified").set(true);alert("Verified");
+}
+async function banPlayer(v){
+if(!isAdmin())return;let uid=$("playerUid").value.trim();if(!uid)return alert("Player UID required");
+await db.ref("users/"+uid+"/banned").set(v);alert(v?"Banned":"Unbanned");
+}
+async function loadAdmin(){
+if(!isAdmin())return;
+renderRequests("adminRequests",await db.ref("coinRequests").once("value"),true);
+$("adminMatches").innerHTML="";
+Object.entries(matches).forEach(([id,m])=>{
+let d=document.createElement("div");d.className="tile";d.textContent=m.title+" · "+m.status;
+let b=document.createElement("button");b.textContent="Publish Result";
+b.onclick=async()=>{let w=prompt("Winner Free Fire Name");if(!w)return;await db.ref("results/"+id).set({title:m.title,winner:w,createdAt:Date.now()});alert("Result published");loadMatches()};
+d.append(b);$("adminMatches").append(d);
+});
 }
 </script>
 </body>
