@@ -2,210 +2,718 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090812">
-  <title>SOHEL ESPORTS</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090812">
+<title>SOHEL ESPORTS</title>
+
+<style>
+:root {
+  --bg:#090812;
+  --panel:#19132b;
+  --panel2:#25183b;
+  --purple:#8955ff;
+  --pink:#ff3998;
+  --gold:#ffc857;
+  --white:#fff;
+  --muted:#aaa2bd;
+  --green:#45d99a;
+  --red:#ff526b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at top,#35204e 0%,#090812 55%);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:13px 16px;
+  background:#0d0a18;
+  border-bottom:1px solid #50336a;
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{
+  width:44px;height:44px;border:2px solid var(--gold);
+  border-radius:50%;display:grid;place-items:center;
+  color:var(--gold);font-weight:900;
+}
+.brand strong{display:block;letter-spacing:1px}
+.brand small{font-size:9px;color:var(--muted)}
+main{max-width:1100px;margin:auto;padding:18px 14px 40px}
+.hidden{display:none!important}
+.panel,.card{
+  background:linear-gradient(145deg,var(--panel),var(--panel2));
+  border:1px solid #50336a;border-radius:15px;
+  padding:17px;margin-bottom:14px;
+}
+h1,h2,h3,p{overflow-wrap:anywhere}
+h1{font-size:25px}
+h2{font-size:20px}
+h3{font-size:16px}
+.muted{color:var(--muted)}
+.pink{color:var(--pink)}
+.gold{color:var(--gold)}
+label{display:block;margin:12px 0;color:#dcd4e8;font-size:13px}
+input,select{
+  display:block;width:100%;margin-top:6px;padding:12px;
+  background:#0d0a18;color:white;border:1px solid #594174;
+  border-radius:9px;outline:none;
+}
+input:focus,select:focus{border-color:var(--pink)}
+.btn{
+  border:0;border-radius:9px;padding:12px 15px;
+  color:white;background:linear-gradient(90deg,var(--purple),var(--pink));
+  font-weight:bold;
+}
+.btn.full{width:100%;margin-top:10px}
+.btn.small{padding:8px 11px;font-size:12px}
+.btn.secondary{
+  background:#302442;border:1px solid #62477e;
+}
+.btn.danger{background:#852b43}
+.btn.success{background:#167b58}
+.tabs,.nav{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+.tabs button,.nav button{
+  border:1px solid #594174;border-radius:8px;
+  padding:10px 12px;color:white;background:#2b2040;
+}
+.tabs .active,.nav .active{background:var(--purple)}
+.auth{max-width:470px;margin:5vh auto}
+.auth h1 span{color:var(--pink)}
+.welcome{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:12px;
+}
+.welcome h2{margin:7px 0}
+.coins{
+  text-align:center;padding:12px;border:1px solid var(--gold);
+  border-radius:12px;background:#352844;color:var(--gold);
+}
+.coins small{display:block;font-size:10px;margin-top:4px}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mode{
+  min-height:135px;text-align:left;padding:14px;
+  border-radius:13px;color:white;
+  background:linear-gradient(145deg,#25183e,#4a1941);
+  border:1px solid #75468c;
+}
+.mode .emoji{font-size:31px;display:block;margin-bottom:13px}
+.mode b,.mode small{display:block}
+.mode small{color:#c6b4d7;margin-top:6px}
+.section-head{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;margin-top:25px;
+}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{margin:0}
+.card p{font-size:13px;color:var(--muted);margin:7px 0}
+.pill{
+  display:inline-block;background:#392945;color:var(--gold);
+  border-radius:30px;padding:5px 9px;font-size:11px;
+}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{
+  background:#211832;border:1px solid #4e3768;
+  padding:13px;border-radius:11px;text-align:center;
+}
+.stat b{display:block;font-size:20px;color:var(--gold)}
+.stat small{font-size:10px;color:var(--muted)}
+.notice{
+  border-left:3px solid var(--gold);padding:10px;
+  background:#292039;border-radius:5px;color:#ddd;
+  font-size:12px;margin:12px 0;
+}
+.message{min-height:18px;color:var(--gold);font-size:13px}
+.empty{padding:20px;text-align:center;color:var(--muted)}
+footer{text-align:center;color:#898198;font-size:11px;padding:25px 8px}
+hr{border:0;border-top:1px solid #49345e;margin:16px 0}
+@media(max-width:650px){
+ .modes{grid-template-columns:repeat(2,1fr)}
+ .cards{grid-template-columns:1fr}
+ .welcome{align-items:flex-start}
+ .nav button{flex:1;font-size:10px;padding:9px 4px}
+ .statgrid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
 </head>
+
 <body>
 
-  <header class="top">
-    <div class="brand">
-      <div class="logo">SE</div>
-      <div>
-        <h2>SOHEL ESPORTS</h2>
-        <small>ALL INDIA FREE FIRE MAX TOURNAMENT</small>
-      </div>
+<header>
+  <div class="brand">
+    <div class="logo">SE</div>
+    <div>
+      <strong>SOHEL ESPORTS</strong>
+      <small>ALL INDIA FREE FIRE MAX TOURNAMENT</small>
     </div>
-    <button id="logoutBtn" class="ghost hidden">LOGOUT</button>
-  </header>
+  </div>
+  <button id="logoutBtn" class="btn secondary small hidden">LOGOUT</button>
+</header>
 
-  <main>
+<main>
 
-    <!-- LOGIN / REGISTER -->
-    <section id="authView" class="panel auth">
-      <h1>Welcome to <span>SOHEL ESPORTS</span></h1>
-      <p>Login to enter the tournament arena.</p>
+<!-- LOGIN / REGISTER -->
+<section id="authView" class="panel auth">
+  <h1>Welcome to <span class="pink">SOHEL ESPORTS</span></h1>
+  <p class="muted">Enter the tournament arena.</p>
 
-      <div class="tabs">
-        <button id="showLogin" class="active">LOGIN</button>
-        <button id="showRegister">REGISTER</button>
-      </div>
+  <div class="tabs">
+    <button id="loginTab" class="active">LOGIN</button>
+    <button id="registerTab">REGISTER</button>
+  </div>
 
-      <form id="authForm">
-        <label>Email
-          <input id="email" type="email" required>
+  <form id="authForm">
+    <label>Email
+      <input id="email" type="email" autocomplete="email" required>
+    </label>
+    <label>Password
+      <input id="password" type="password" minlength="6" required>
+    </label>
+
+    <div id="registerFields" class="hidden">
+      <label>Free Fire Name
+        <input id="ffName" maxlength="24">
+      </label>
+      <label>State
+        <input id="state" maxlength="40">
+      </label>
+      <label>City
+        <input id="city" maxlength="40">
+      </label>
+      <label>Free Fire Level
+        <input id="level" type="number" min="1" max="100">
+      </label>
+    </div>
+
+    <button id="authSubmit" class="btn full">LOGIN</button>
+    <p id="authMessage" class="message"></p>
+  </form>
+</section>
+
+<!-- APP -->
+<section id="appView" class="hidden">
+
+  <div class="panel welcome">
+    <div>
+      <small class="muted">PLAYER DASHBOARD</small>
+      <h2>Welcome, <span id="welcomeName">Player</span></h2>
+      <p id="profileLine" class="muted">Your gaming account</p>
+    </div>
+    <div class="coins">
+      🪙 <b id="coinBalance">500</b>
+      <small>DEMO COINS</small>
+    </div>
+  </div>
+
+  <div class="statgrid">
+    <div class="stat"><b id="statMatches">0</b><small>MY MATCHES</small></div>
+    <div class="stat"><b id="statWins">0</b><small>WINS</small></div>
+    <div class="stat"><b id="statLevel">?</b><small>FF LEVEL</small></div>
+  </div>
+
+  <nav class="nav">
+    <button class="active" data-page="home">HOME</button>
+    <button data-page="matches">MATCHES</button>
+    <button data-page="wallet">WALLET</button>
+    <button data-page="leaderboard">RANKING</button>
+    <button data-page="profile">PROFILE</button>
+    <button id="adminNav" data-page="admin" class="hidden">ADMIN</button>
+  </nav>
+
+  <!-- HOME -->
+  <section id="homePage" class="page">
+    <h2>SELECT GAME MODE</h2>
+    <div class="modes">
+      <button class="mode" data-mode="Full Map">
+        <span class="emoji">🗺️</span>
+        <b>FULL MAP</b><small>Battle Royale</small>
+      </button>
+      <button class="mode" data-mode="Clash Squad">
+        <span class="emoji">⚔️</span>
+        <b>CLASH SQUAD</b><small>Squad Battle</small>
+      </button>
+      <button class="mode" data-mode="Lone Wolf 1v1">
+        <span class="emoji">🐺</span>
+        <b>LONE WOLF 1V1</b><small>Solo Battle</small>
+      </button>
+      <button class="mode" data-mode="Lone Wolf 2v2">
+        <span class="emoji">🐺</span>
+        <b>LONE WOLF 2V2</b><small>Duo Battle</small>
+      </button>
+    </div>
+
+    <div class="section-head">
+      <h2 id="tournamentHeading">UPCOMING TOURNAMENTS</h2>
+      <button id="showAllBtn" class="btn secondary small">SHOW ALL</button>
+    </div>
+    <div id="tournamentList" class="cards">
+      <div class="empty">Loading tournaments...</div>
+    </div>
+  </section>
+
+  <!-- MATCHES -->
+  <section id="matchesPage" class="page hidden">
+    <h2>MY MATCHES</h2>
+    <div id="myMatches" class="cards"></div>
+  </section>
+
+  <!-- WALLET -->
+  <section id="walletPage" class="page hidden">
+    <h2>MY DEMO WALLET</h2>
+    <div class="panel">
+      <h2 class="gold">🪙 <span id="walletCoins">0</span> Demo Coins</h2>
+      <p class="muted">Demo coins cannot be exchanged for money.</p>
+    </div>
+    <h3>TRANSACTION HISTORY</h3>
+    <div id="transactions" class="cards"></div>
+  </section>
+
+  <!-- LEADERBOARD -->
+  <section id="leaderboardPage" class="page hidden">
+    <h2>LEADERBOARD</h2>
+    <div id="leaderboard" class="cards"></div>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="profilePage" class="page hidden">
+    <h2>MY PROFILE</h2>
+    <div id="profileCard" class="panel"></div>
+    <div class="notice">
+      Your Free Fire level must be checked by an administrator before joining tournaments.
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section id="adminPage" class="page hidden">
+    <h2 class="gold">ADMIN CONTROL PANEL</h2>
+    <div class="notice">
+      Admin access is checked by Firebase backend. A normal player cannot grant themselves admin permission.
+    </div>
+
+    <div class="panel">
+      <h3>CREATE TOURNAMENT</h3>
+      <form id="createTournamentForm">
+        <label>Tournament Name
+          <input id="tName" maxlength="60" required>
         </label>
-
-        <label>Password
-          <input id="password" type="password" minlength="6" required>
+        <label>Game Mode
+          <select id="tMode">
+            <option>Full Map</option>
+            <option>Clash Squad</option>
+            <option>Lone Wolf 1v1</option>
+            <option>Lone Wolf 2v2</option>
+          </select>
         </label>
-
-        <div id="registerFields" class="hidden">
-          <label>Free Fire Name
-            <input id="ffName" maxlength="24">
-          </label>
-
-          <label>State
-            <input id="state">
-          </label>
-
-          <label>City
-            <input id="city">
-          </label>
-
-          <label>Free Fire Level
-            <input id="level" type="number" min="1" max="100">
-          </label>
-        </div>
-
-        <button id="authSubmit" class="primary" type="submit">
-          LOGIN
-        </button>
-
-        <p id="authMessage"></p>
+        <label>Match Date and Time
+          <input id="tStart" type="datetime-local" required>
+        </label>
+        <label>Entry Demo Coins
+          <input id="tFee" type="number" min="0" max="5000" value="0" required>
+        </label>
+        <label>Player Slots
+          <input id="tSlots" type="number" min="2" max="100" value="50" required>
+        </label>
+        <button class="btn full">CREATE TOURNAMENT</button>
+        <p id="createMessage" class="message"></p>
       </form>
-    </section>
+    </div>
 
-    <!-- HOME -->
-    <section id="homeView" class="hidden">
+    <h3>TOURNAMENT MANAGEMENT</h3>
+    <div id="adminTournaments" class="cards"></div>
 
-      <div class="welcome panel">
-        <div>
-          <small>PLAYER DASHBOARD</small>
-          <h2>Welcome, <span id="welcomeName">Player</span></h2>
-          <p id="profileLine">Tournament Hub</p>
-        </div>
+    <h3>PLAYER MANAGEMENT</h3>
+    <button id="refreshPlayers" class="btn secondary small">REFRESH PLAYERS</button>
+    <div id="adminPlayers" class="cards"></div>
 
-        <div class="coin">
-          🪙 <b id="coinBalance">500</b>
-          <small>DEMO COINS</small>
-        </div>
-      </div>
+    <h3>RESULTS MANAGEMENT</h3>
+    <div class="panel">
+      <label>Tournament ID
+        <input id="resultMatchId" placeholder="Tournament ID">
+      </label>
+      <label>Winner Player UID
+        <input id="resultWinnerUid" placeholder="Player UID">
+      </label>
+      <label>Result Description
+        <input id="resultDescription" placeholder="Example: Winner">
+      </label>
+      <button id="publishResultBtn" class="btn full">PUBLISH RESULT</button>
+      <p id="resultMessage" class="message"></p>
+    </div>
+  </section>
 
-      <nav class="nav">
-        <button data-page="home" class="active">HOME</button>
-        <button data-page="matches">MY MATCHES</button>
-        <button data-page="leaderboard">LEADERBOARD</button>
-        <button data-page="profile">PROFILE</button>
-        <button id="adminNav" data-page="admin" class="hidden">ADMIN</button>
-      </nav>
+  <footer>
+    SOHEL ESPORTS<br>
+    Demo coins have no cash value. No real-money deposits, withdrawals or cash prizes.
+  </footer>
+</section>
+</main>
 
-      <!-- HOME PAGE -->
-      <section id="homePage" class="page">
-        <h2>SELECT GAME MODE</h2>
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
-        <div class="modes">
-          <button class="mode" data-mode="Full Map">
-            <span>🗺️</span>
-            <b>FULL MAP</b>
-            <small>Battle Royale</small>
-          </button>
+import {
+ getAuth,onAuthStateChanged,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,signOut
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
-          <button class="mode" data-mode="Clash Squad">
-            <span>⚔️</span>
-            <b>CLASH SQUAD</b>
-            <small>Squad Battle</small>
-          </button>
+import {
+ getFunctions,httpsCallable
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js";
 
-          <button class="mode" data-mode="Lone Wolf 1v1">
-            <span>🐺</span>
-            <b>LONE WOLF 1V1</b>
-            <small>Solo Battle</small>
-          </button>
+const firebaseConfig = {
+ apiKey:"PASTE_YOUR_FIREBASE_WEB_API_KEY",
+ authDomain:"sohel-esports.firebaseapp.com",
+ databaseURL:"https://sohel-esports-default-rtdb.asia-southeast1.firebasedatabase.app",
+ projectId:"sohel-esports",
+ storageBucket:"sohel-esports.firebasestorage.app",
+ messagingSenderId:"892808651587",
+ appId:"1:892808651587:web:55eaf41bacd646161e05f6"
+};
 
-          <button class="mode" data-mode="Lone Wolf 2v2">
-            <span>🐺</span>
-            <b>LONE WOLF 2V2</b>
-            <small>Duo Battle</small>
-          </button>
-        </div>
+const firebaseApp=initializeApp(firebaseConfig);
+const auth=getAuth(firebaseApp);
+const functions=getFunctions(firebaseApp,"asia-southeast1");
 
-        <div class="heading">
-          <h2 id="tournamentHeading">UPCOMING TOURNAMENTS</h2>
-          <button id="allTournaments" class="ghost">ALL</button>
-        </div>
+const api={
+ createProfile:httpsCallable(functions,"createPlayerProfile"),
+ getProfile:httpsCallable(functions,"getMyProfile"),
+ createTournament:httpsCallable(functions,"adminCreateTournament"),
+ joinTournament:httpsCallable(functions,"joinTournament"),
+ room:httpsCallable(functions,"getRoomDetails"),
+ setRoom:httpsCallable(functions,"adminSetRoom"),
+ verify:httpsCallable(functions,"adminVerifyPlayer"),
+ ban:httpsCallable(functions,"adminBanPlayer"),
+ deleteTournament:httpsCallable(functions,"adminDeleteTournament"),
+ players:httpsCallable(functions,"adminListPlayers"),
+ leaderboard:httpsCallable(functions,"getLeaderboard"),
+ transactions:httpsCallable(functions,"getMyTransactions"),
+ publishResult:httpsCallable(functions,"adminPublishResult")
+};
 
-        <div id="tournamentList" class="cards">
-          <p>Loading tournaments...</p>
-        </div>
-      </section>
+const $=id=>document.getElementById(id);
+const show=id=>$(id).classList.remove("hidden");
+const hide=id=>$(id).classList.add("hidden");
+const say=(id,text)=>$(id).textContent=text;
+const safe=value=>String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
 
-      <!-- MY MATCHES -->
-      <section id="matchesPage" class="page hidden">
-        <h2>MY MATCHES</h2>
-        <div id="myMatches" class="cards"></div>
-      </section>
+let registerMode=false;
+let currentProfile=null;
+let tournamentData={};
+let selectedMode=null;
 
-      <!-- LEADERBOARD -->
-      <section id="leaderboardPage" class="page hidden">
-        <h2>LEADERBOARD</h2>
-        <div id="leaderboard" class="cards"></div>
-      </section>
+function setAuthMode(register){
+ registerMode=register;
+ $("loginTab").classList.toggle("active",!register);
+ $("registerTab").classList.toggle("active",register);
+ $("authSubmit").textContent=register?"CREATE ACCOUNT":"LOGIN";
+ register?show("registerFields"):hide("registerFields");
+}
+$("loginTab").onclick=()=>setAuthMode(false);
+$("registerTab").onclick=()=>setAuthMode(true);
 
-      <!-- PROFILE -->
-      <section id="profilePage" class="page hidden">
-        <h2>MY PROFILE</h2>
-        <div id="profileCard" class="panel"></div>
-      </section>
+$("authForm").onsubmit=async event=>{
+ event.preventDefault();
+ say("authMessage","Please wait...");
+ try{
+  const email=$("email").value.trim();
+  const password=$("password").value;
+  if(registerMode){
+   const ffName=$("ffName").value.trim();
+   const state=$("state").value.trim();
+   const city=$("city").value.trim();
+   const level=Number($("level").value);
+   if(!ffName||!state||!city||!Number.isInteger(level)||level<1||level>100){
+    throw Error("Please enter valid player details.");
+   }
+   const credential=await createUserWithEmailAndPassword(auth,email,password);
+   await api.createProfile({ffName,state,city,level});
+  }else{
+   await signInWithEmailAndPassword(auth,email,password);
+  }
+ }catch(error){
+  say("authMessage",error.message||"Login failed.");
+ }
+};
 
-      <!-- ADMIN PANEL -->
-      <section id="adminPage" class="page hidden">
-        <h2>ADMIN PANEL</h2>
+$("logoutBtn").onclick=()=>signOut(auth);
 
-        <div class="panel">
-          <h3>CREATE TOURNAMENT</h3>
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  show("authView");hide("appView");hide("logoutBtn");
+  return;
+ }
+ hide("authView");show("appView");show("logoutBtn");
+ await loadProfile();
+ await loadTournaments();
+});
 
-          <form id="createTournament">
-            <label>Tournament Name
-              <input id="tName" required>
-            </label>
+async function loadProfile(){
+ try{
+  const result=await api.getProfile();
+  currentProfile=result.data;
+  renderProfile();
+ }catch(error){
+  say("profileLine","Profile error: "+error.message);
+ }
+}
 
-            <label>Game Mode
-              <select id="tMode">
-                <option>Full Map</option>
-                <option>Clash Squad</option>
-                <option>Lone Wolf 1v1</option>
-                <option>Lone Wolf 2v2</option>
-              </select>
-            </label>
+function renderProfile(){
+ if(!currentProfile)return;
+ const p=currentProfile;
+ $("welcomeName").textContent=p.ffName||"Player";
+ $("profileLine").textContent=[p.city,p.state].filter(Boolean).join(", ");
+ $("coinBalance").textContent=p.coins??0;
+ $("walletCoins").textContent=p.coins??0;
+ $("statWins").textContent=p.wins??0;
+ $("statLevel").textContent=p.level??"?";
+ $("profileCard").innerHTML=`
+  <p><b>Free Fire Name:</b> ${safe(p.ffName)}</p>
+  <p><b>State:</b> ${safe(p.state)}</p>
+  <p><b>City:</b> ${safe(p.city)}</p>
+  <p><b>Free Fire Level:</b> ${safe(p.level)}</p>
+  <p><b>Verification:</b> ${p.verified?"Verified":"Pending"}</p>
+  <p><b>Account Status:</b> ${p.banned?"Banned":"Active"}</p>
+  <p><b>Demo Coins:</b> ${p.coins??0}</p>`;
+ if(p.isAdmin)show("adminNav");else hide("adminNav");
+}
 
-            <label>Start Date & Time
-              <input id="tStart" type="datetime-local" required>
-            </label>
+async function loadTournaments(){
+ try{
+  // Tournament list is returned by a callable function.
+  const result=await httpsCallable(functions,"getTournaments")();
+  tournamentData=result.data.tournaments||{};
+  renderTournaments();
+ }catch(error){
+  $("tournamentList").innerHTML=
+   `<div class="empty">Could not load tournaments: ${safe(error.message)}</div>`;
+ }
+}
 
-            <label>Entry Demo Coins
-              <input id="tFee" type="number" min="0" value="0" required>
-            </label>
+function tournamentCard(id,t,joined=false){
+ const start=t.startAt?new Date(t.startAt).toLocaleString():"Not set";
+ return `<article class="card">
+  <span class="pill">${safe(t.mode)}</span>
+  <h3>${safe(t.name)}</h3>
+  <p>Start: ${safe(start)}</p>
+  <p>Entry: ${Number(t.fee)||0} demo coins</p>
+  <p>Players: ${Number(t.playerCount)||0}/${Number(t.slots)||0}</p>
+  <p>Status: ${safe(t.status||"Open")}</p>
+  <div class="actions">
+   ${joined?
+    `<button class="btn secondary small" onclick="showRoom('${safe(id)}')">ROOM DETAILS</button>`:
+    `<button class="btn small" onclick="joinMatch('${safe(id)}')">JOIN MATCH</button>`}
+  </div>
+ </article>`;
+}
 
-            <label>Player Slots
-              <input id="tSlots" type="number" min="2" max="100" value="50" required>
-            </label>
+function renderTournaments(){
+ const entries=Object.entries(tournamentData).filter(([id,t])=>
+  !selectedMode||t.mode===selectedMode
+ );
+ $("tournamentHeading").textContent=selectedMode?
+  selectedMode.toUpperCase()+" TOURNAMENTS":"UPCOMING TOURNAMENTS";
+ $("tournamentList").innerHTML=entries.length?
+  entries.map(([id,t])=>tournamentCard(id,t)).join(""):
+  `<div class="empty">No tournaments available.</div>`;
+ renderMyMatches();
+ if(currentProfile?.isAdmin)renderAdminTournaments();
+}
 
-            <button class="primary" type="submit">
-              CREATE TOURNAMENT
-            </button>
+function renderMyMatches(){
+ const uid=auth.currentUser?.uid;
+ const entries=Object.entries(tournamentData).filter(([id,t])=>
+  t.players&&t.players[uid]===true
+ );
+ $("statMatches").textContent=entries.length;
+ $("myMatches").innerHTML=entries.length?
+  entries.map(([id,t])=>tournamentCard(id,t,true)).join(""):
+  `<div class="empty">You have not joined any matches.</div>`;
+}
 
-            <p id="adminMessage"></p>
-          </form>
-        </div>
+window.joinMatch=async id=>{
+ if(!confirm("Join this tournament using demo coins?"))return;
+ try{
+  await api.joinTournament({matchId:id});
+  alert("Tournament joined successfully!");
+  await loadProfile();await loadTournaments();
+ }catch(error){alert(error.message)}
+};
 
-        <h3>MANAGE TOURNAMENTS</h3>
-        <div id="adminTournaments" class="cards"></div>
+window.showRoom=async id=>{
+ try{
+  const result=await api.room({matchId:id});
+  alert("Room ID: "+result.data.roomId+
+   "\nPassword: "+result.data.password);
+ }catch(error){alert(error.message)}
+};
 
-        <h3>PLAYER MANAGEMENT</h3>
-        <div id="adminPlayers" class="cards"></div>
-      </section>
+document.querySelectorAll(".mode").forEach(button=>{
+ button.onclick=()=>{
+  selectedMode=button.dataset.mode;
+  renderTournaments();
+ };
+});
+$("showAllBtn").onclick=()=>{
+ selectedMode=null;renderTournaments();
+};
 
-      <footer class="disclaimer">
-        SOHEL ESPORTS | Demo coins have no cash value.
-        No real-money deposits or withdrawals.
-      </footer>
+document.querySelectorAll(".nav button[data-page]").forEach(button=>{
+ button.onclick=async()=>{
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  document.querySelectorAll(".page").forEach(p=>hide(p.id));
+  show(button.dataset.page+"Page");
+  if(button.dataset.page==="leaderboard")await loadLeaderboard();
+  if(button.dataset.page==="wallet")await loadTransactions();
+  if(button.dataset.page==="admin")await loadAdmin();
+ };
+});
 
-    </section>
-  </main>
+async function loadLeaderboard(){
+ try{
+  const result=await api.leaderboard();
+  const players=result.data.players||[];
+  $("leaderboard").innerHTML=players.length?players.map((p,i)=>`
+   <div class="card">
+    <h3>#${i+1} ${safe(p.ffName)}</h3>
+    <p>${p.wins||0} wins</p>
+   </div>`).join(""):`<div class="empty">No ranking available.</div>`;
+ }catch(error){$("leaderboard").textContent=error.message}
+}
 
-  <script type="module" src="app.js"></script>
+async function loadTransactions(){
+ try{
+  const result=await api.transactions();
+  const items=result.data.transactions||[];
+  $("transactions").innerHTML=items.length?items.map(t=>`
+   <div class="card">
+    <b>${safe(t.type)}</b>
+    <p>${safe(t.amount)} demo coins</p>
+    <p>${t.at?new Date(t.at).toLocaleString():""}</p>
+   </div>`).join(""):`<div class="empty">No transactions yet.</div>`;
+ }catch(error){
+  $("transactions").innerHTML=`<div class="empty">${safe(error.message)}</div>`;
+ }
+}
+
+$("createTournamentForm").onsubmit=async event=>{
+ event.preventDefault();
+ say("createMessage","Creating tournament...");
+ try{
+  const startAt=new Date($("tStart").value).getTime();
+  if(!Number.isFinite(startAt)||startAt<=Date.now())throw Error("Choose a future date.");
+  await api.createTournament({
+   name:$("tName").value.trim(),
+   mode:$("tMode").value,
+   startAt,
+   fee:Number($("tFee").value),
+   slots:Number($("tSlots").value)
+  });
+  say("createMessage","Tournament created successfully.");
+  event.target.reset();
+  await loadTournaments();
+ }catch(error){say("createMessage",error.message)}
+};
+
+async function loadAdmin(){
+ if(!currentProfile?.isAdmin)return;
+ renderAdminTournaments();
+ await loadAdminPlayers();
+}
+
+function renderAdminTournaments(){
+ if(!currentProfile?.isAdmin)return;
+ const entries=Object.entries(tournamentData);
+ $("adminTournaments").innerHTML=entries.length?entries.map(([id,t])=>`
+  <div class="card">
+   <h3>${safe(t.name)}</h3>
+   <p>${safe(t.mode)} • ${t.playerCount||0}/${t.slots}</p>
+   <p>ID: ${safe(id)}</p>
+   <div class="actions">
+    <button class="btn secondary small" onclick="adminRoom('${safe(id)}')">SET ROOM</button>
+    <button class="btn danger small" onclick="adminDelete('${safe(id)}')">DELETE</button>
+   </div>
+  </div>`).join(""):`<div class="empty">No tournaments.</div>`;
+}
+
+window.adminRoom=async id=>{
+ const roomId=prompt("Enter Room ID");
+ if(roomId===null||!roomId.trim())return;
+ const password=prompt("Enter Room Password");
+ if(password===null||!password.trim())return;
+ try{
+  await api.setRoom({matchId:id,roomId:roomId.trim(),password:password.trim()});
+  alert("Room details saved.");
+ }catch(error){alert(error.message)}
+};
+
+window.adminDelete=async id=>{
+ if(!confirm("Delete this tournament?"))return;
+ try{
+  await api.deleteTournament({matchId:id});
+  await loadTournaments();
+ }catch(error){alert(error.message)}
+};
+
+async function loadAdminPlayers(){
+ try{
+  const result=await api.players();
+  const players=result.data.players||[];
+  $("adminPlayers").innerHTML=players.length?players.map(p=>`
+   <div class="card">
+    <h3>${safe(p.ffName||"Player")}</h3>
+    <p>Level: ${safe(p.level)}</p>
+    <p>UID: ${safe(p.uid)}</p>
+    <p>${p.verified?"Verified":"Not verified"} • ${p.banned?"Banned":"Active"}</p>
+    <div class="actions">
+     <button class="btn success small"
+      onclick="verifyPlayer('${safe(p.uid)}',${!p.verified})">
+      ${p.verified?"UNVERIFY":"VERIFY LEVEL"}
+     </button>
+     <button class="btn danger small"
+      onclick="banPlayer('${safe(p.uid)}',${!p.banned})">
+      ${p.banned?"UNBAN":"BAN"}
+     </button>
+    </div>
+   </div>`).join(""):`<div class="empty">No players found.</div>`;
+ }catch(error){$("adminPlayers").textContent=error.message}
+}
+$("refreshPlayers").onclick=loadAdminPlayers;
+
+window.verifyPlayer=async(uid,verified)=>{
+ try{await api.verify({uid,verified});await loadAdminPlayers()}
+ catch(error){alert(error.message)}
+};
+window.banPlayer=async(uid,banned)=>{
+ try{await api.ban({uid,banned});await loadAdminPlayers()}
+ catch(error){alert(error.message)}
+};
+
+$("publishResultBtn").onclick=async()=>{
+ say("resultMessage","Publishing result...");
+ try{
+  await api.publishResult({
+   matchId:$("resultMatchId").value.trim(),
+   winnerUid:$("resultWinnerUid").value.trim(),
+   description:$("resultDescription").value.trim()
+  });
+  say("resultMessage","Result published.");
+ }catch(error){say("resultMessage",error.message)}
+};
+</script>
 </body>
 </html>
