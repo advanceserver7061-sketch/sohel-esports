@@ -1,455 +1,196 @@
 
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SOHEL ESPORTS</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090812;color:white;font-family:Arial}
-header{background:#151020;padding:17px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
-.brand{color:#f5c451;font-weight:bold;font-size:20px}
-button{background:#8955ef;color:white;border:0;padding:12px;border-radius:9px;font-weight:bold;cursor:pointer}
-.gold{background:#f5c451;color:#171018}
-.red{background:#ed405b}
-input,select{width:100%;padding:13px;margin:7px 0 12px;background:#100d19;color:white;border:1px solid #514067;border-radius:8px}
-main{max-width:850px;margin:auto;padding:15px 12px 90px}
-.panel,.card{background:#191429;border:1px solid #382b50;border-radius:14px;padding:15px;margin:12px 0}
-.hidden{display:none!important}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mode{height:120px;background:linear-gradient(135deg,#48266d,#171020);border-radius:12px;display:flex;align-items:end;padding:13px;font-weight:bold;cursor:pointer}
-.row{display:flex;gap:8px}
-.row>*{flex:1}
-nav{position:fixed;bottom:0;left:0;right:0;background:#151020;display:flex;justify-content:space-around;padding:9px 2px}
-nav button{background:transparent;font-size:11px;padding:8px 4px}
-.muted{color:#aaa}
-.notice{background:#30243a;padding:12px;border-left:4px solid #f5c451;border-radius:7px}
+body{margin:0;background:#100d19;color:white;font-family:Arial,sans-serif}
+header{background:#21152e;padding:18px;text-align:center;border-bottom:2px solid #e735a7}
+header h1{margin:0;color:#ff4bb8}
+header p{margin:6px 0 0;font-size:12px;color:#ddd}
+main{max-width:850px;margin:auto;padding:16px}
+.card{background:#211a2d;border:1px solid #56345e;border-radius:13px;padding:16px;margin:14px 0}
+h2{color:#ff65c2}
+input{width:100%;padding:13px;margin:7px 0;border:1px solid #65446c;border-radius:8px;background:#100d19;color:white}
+button{padding:12px 17px;border:0;border-radius:8px;background:#e735a7;color:white;font-weight:bold;cursor:pointer;margin:5px 3px}
+button.secondary{background:#49365c}
+button:disabled{opacity:.5}
+nav{display:flex;flex-wrap:wrap;justify-content:center;background:#191323;padding:8px}
+nav button{font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.mode{background:#30213e;padding:17px 8px;border-radius:12px;text-align:center;border:1px solid #75436e}
+.mode h3{color:#ff75c8}
+.small{font-size:12px;color:#c9bfd0}
+.hidden{display:none}
+.notice{color:#ffca76;font-size:13px}
+#message{color:#ffca76;min-height:20px}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
 <header>
- <div class="brand">⚡ SOHEL ESPORTS</div>
- <div>
-  <button onclick="page('walletPage')">Wallet</button>
-  <button onclick="page('profilePage')">Profile</button>
- </div>
+<h1>SOHEL ESPORTS</h1>
+<p>ALL INDIA FREE FIRE MAX TOURNAMENT</p>
 </header>
 
 <main>
-<section id="auth" class="panel">
-<h2>SOHEL ESPORTS Register</h2>
-<p class="muted">Register karne ke baad Home Page khulega.</p>
-<input id="name" placeholder="Your Name">
-<input id="ffName" placeholder="Free Fire Name">
-<input id="state" placeholder="State">
-<input id="city" placeholder="City">
-<input id="level" type="number" placeholder="Free Fire Level">
-<input id="email" type="email" placeholder="Email">
-<input id="password" type="password" placeholder="Password (minimum 6 characters)">
-<div class="row">
-<button class="gold" onclick="document.getElementById('authMsg').textContent='Button working hai!'">Register</button>
-<button onclick="login()">Login</button>
-</div>
-<p id="authMsg"></p>
-</section>
-
-<div id="app" class="hidden">
-
-<section id="homePage">
-<div class="panel">
-<h2>Welcome, <span id="welcomeName"></span></h2>
-<div class="notice">Fair Play Rules: Hack/cheating allowed nahi. Minimum Level 40 required.</div>
-</div>
-<h3>SELECT YOUR GAME</h3>
-<div class="grid">
-<div class="mode" onclick="page('gamePage')">FREE FIRE</div>
-<div class="mode" onclick="page('gamePage')">FREE FIRE MAX</div>
-</div>
-<div class="panel">
-<h3>Upcoming Matches</h3>
-<div id="homeMatches"></div>
+<section id="auth">
+<div class="card">
+<h2>LOGIN / REGISTER</h2>
+<p class="small">Email se account banao ya login karo.</p>
+<input id="email" type="email" placeholder="Email address">
+<input id="password" type="password" placeholder="Password">
+<button onclick="register()">REGISTER</button>
+<button class="secondary" onclick="login()">LOGIN</button>
+<p id="message"></p>
 </div>
 </section>
 
-<section id="gamePage" class="hidden">
-<h2>Select Game Mode</h2>
-<div class="grid">
-<div class="mode" onclick="showMode('Full Map')">FULL MAP</div>
-<div class="mode" onclick="showMode('Clash Squad')">CLASH SQUAD</div>
-<div class="mode" onclick="showMode('Lone Wolf 1v1')">LONE WOLF 1v1</div>
-<div class="mode" onclick="showMode('Lone Wolf 2v2')">LONE WOLF 2v2</div>
-<div class="mode" onclick="showMode('Lone Wolf 1v2')">LONE WOLF 1v2</div>
-<div class="mode" onclick="showMode('Lone Wolf 4v4')">LONE WOLF 4v4</div>
+<section id="home" class="hidden">
+<div class="card">
+<h2>Welcome to SOHEL ESPORTS</h2>
+<p id="userEmail"></p>
+<button class="secondary" onclick="logout()">LOGOUT</button>
 </div>
-</section>
 
-<section id="matchesPage" class="hidden">
-<h2>Available Tournaments</h2>
-<div id="matchesList"></div>
-</section>
-
-<section id="myPage" class="hidden">
-<h2>My Matches</h2>
-<div id="myList"></div>
-</section>
-
-<section id="walletPage" class="hidden">
-<h2>My Wallet</h2>
-<div class="panel">
-<h2>Demo Coins: <span id="balance">500</span></h2>
-<p>Transactions</p>
-<div id="transactions"></div>
-<p class="muted">Demo coins have no cash value. Real deposits, withdrawals and payouts are not available.</p>
-</div>
-</section>
-
-<section id="profilePage" class="hidden">
-<div class="panel">
-<h2>👤 <span id="profileName"></span></h2>
-<p>KYC / Level Verification: <span id="verified">Pending</span></p>
-<div class="row">
-<div class="card">Matches Played<br><b id="played">0</b></div>
-<div class="card">Total Kills<br><b id="kills">0</b></div>
-<div class="card">Coins Won<br><b id="won">0</b></div>
-</div>
-</div>
-<div class="panel">
-<button onclick="page('profileDetails')">My Profile</button>
-<button onclick="page('walletPage')">My Wallet</button>
-<button onclick="page('myPage')">My Matches</button>
-<button onclick="simpleInfo('My Order')">My Order</button>
-<button onclick="simpleInfo('My Referral')">My Referral</button>
-<button onclick="simpleInfo('My Announcement')">My Announcement</button>
-<button onclick="simpleInfo('About SOHEL ESPORTS')">About</button>
-<button onclick="simpleInfo('Customer Support')">Customer Support</button>
-<button onclick="shareWebsite()">Share Website</button>
-<button onclick="changeLanguage()">Change Language</button>
-<button class="red" onclick="logout()">Log Out</button>
-</div>
-</section>
-
-<section id="profileDetails" class="hidden">
-<h2>My Profile Details</h2>
-<div id="details"></div>
-</section>
-
-<section id="adminPage" class="hidden">
-<h2>Admin Panel</h2>
-<div class="panel">
-<h3>Create Tournament</h3>
-<input id="mTitle" placeholder="Tournament Name">
-<select id="mMode">
-<option>Full Map</option>
-<option>Clash Squad</option>
-<option>Lone Wolf 1v1</option>
-<option>Lone Wolf 2v2</option>
-<option>Lone Wolf 1v2</option>
-<option>Lone Wolf 4v4</option>
-</select>
-<input id="mFee" type="number" placeholder="Entry Demo Coins">
-<input id="mSlots" type="number" placeholder="Total Slots">
-<input id="mDate" type="datetime-local">
-<button class="gold" onclick="createMatch()">Create Tournament</button>
-</div>
-<div class="panel">
-<h3>Room ID / Password Management</h3>
-<div id="adminMatches"></div>
-</div>
-<div class="panel">
-<h3>Player Verification / Ban</h3>
-<input id="targetUid" placeholder="Player UID">
-<button onclick="verifyPlayer()">Verify Player</button>
-<button class="red" onclick="banPlayer()">Ban Player</button>
-</div>
-</section>
-
-</div>
-</main>
-
-<nav id="nav" class="hidden">
-<button onclick="page('homePage')">Home</button>
-<button onclick="page('matchesPage')">Matches</button>
-<button onclick="page('myPage')">My Matches</button>
-<button onclick="page('walletPage')">Wallet</button>
-<button onclick="page('profilePage')">Profile</button>
+<nav>
+<button onclick="showPage('homeContent')">HOME</button>
+<button onclick="showPage('tournaments')">TOURNAMENTS</button>
+<button onclick="showPage('matches')">MY MATCHES</button>
+<button onclick="showPage('profile')">PROFILE</button>
 </nav>
+
+<div id="homeContent">
+<div class="card">
+<h2>Choose Game Mode</h2>
+<div class="grid">
+<div class="mode"><h3>FULL MAP</h3><p>Battle Royale</p><button onclick="chooseMode('Full Map')">SELECT</button></div>
+<div class="mode"><h3>CLASH SQUAD</h3><p>Squad Battle</p><button onclick="chooseMode('Clash Squad')">SELECT</button></div>
+<div class="mode"><h3>LONE WOLF 1v1</h3><p>Solo Battle</p><button onclick="chooseMode('Lone Wolf 1v1')">SELECT</button></div>
+<div class="mode"><h3>LONE WOLF 2v2</h3><p>Duo Battle</p><button onclick="chooseMode('Lone Wolf 2v2')">SELECT</button></div>
+</div>
+</div>
+<div class="card">
+<h2>Important Notice</h2>
+<p class="notice">Demo website preview. Demo coins have no cash value. No real-money entry or withdrawal.</p>
+</div>
+</div>
+
+<div id="tournaments" class="hidden">
+<div class="card">
+<h2>Upcoming Tournaments</h2>
+<p>Abhi koi tournament publish nahi hua hai.</p>
+<p class="small">Tournament details admin ke secure backend se load honge.</p>
+</div>
+</div>
+
+<div id="matches" class="hidden">
+<div class="card">
+<h2>My Matches</h2>
+<p>Abhi aapne koi match join nahi kiya hai.</p>
+</div>
+</div>
+
+<div id="profile" class="hidden">
+<div class="card">
+<h2>My Profile</h2>
+<p id="profileEmail"></p>
+<input id="ffname" placeholder="Free Fire Name">
+<input id="state" placeholder="Your State">
+<input id="city" placeholder="Your City">
+<input id="level" type="number" placeholder="Free Fire Level">
+<p class="small">Level verification admin karega.</p>
+<button onclick="saveProfile()">SAVE PROFILE</button>
+<p id="profileMessage"></p>
+</div>
+</div>
+</section>
+</main>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
 <script>
-// FIREBASE CONFIGURATION
 const firebaseConfig = {
  apiKey: "AIzaSyAUdCVcmKVbs8RO8kX_anN70SHh1Items0",
  authDomain: "sohel-esports.firebaseapp.com",
  databaseURL: "https://sohel-esports-default-rtdb.asia-southeast1.firebasedatabase.app",
  projectId: "sohel-esports",
+ storageBucket: "sohel-esports.firebasestorage.app",
+ messagingSenderId: "892808651587",
  appId: "1:892808651587:web:55eaf41bacd646161e05f6"
 };
 
 firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth();
-const db=firebase.database();
+const auth = firebase.auth();
+const db = firebase.database();
 
-const ADMIN_UID="VPoqzBUrAkhF18mp7XLkff8myR22";
-let user=null,profile={},matches={};
-
-function $(id){return document.getElementById(id)}
-function message(t){$('authMsg').textContent=t}
+function msg(t){document.getElementById("message").textContent=t}
 
 function register(){
- const name=$('name').value.trim();
- const ffName=$('ffName').value.trim();
- const state=$('state').value.trim();
- const city=$('city').value.trim();
- const level=Number($('level').value);
- const email=$('email').value.trim();
- const password=$('password').value;
-
- if(!name||!ffName||!state||!city||!level||!email||password.length<6){
-  message('Sab details bharein. Password minimum 6 characters hona chahiye.');
-  return;
- }
-
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ if(!email||password.length<6){msg("Email aur kam se kam 6 character password dalo.");return}
  auth.createUserWithEmailAndPassword(email,password)
- .then(async result=>{
-  const uid=result.user.uid;
-  await db.ref('users/'+uid).set({
-   name,ffName,state,city,level,
-   levelVerified:false,
-   createdAt:Date.now()
-  });
-  // Demo bonus: production mein trusted backend se award karna hoga.
-  await db.ref('coins/'+uid).set({
-   balance:500,
-   transactions:{
-    welcome:{type:'Welcome Bonus',amount:500,at:Date.now()}
-   }
-  });
- })
- .catch(e=>message(e.code+' : '+e.message));
+ .then(()=>msg("Account ban gaya!"))
+ .catch(e=>msg(e.message));
 }
 
 function login(){
- auth.signInWithEmailAndPassword(
-  $('email').value.trim(),
-  $('password').value
- ).catch(e=>message(e.code+' : '+e.message));
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ auth.signInWithEmailAndPassword(email,password)
+ .catch(e=>msg(e.message));
 }
 
 function logout(){auth.signOut()}
 
-auth.onAuthStateChanged(async u=>{
- user=u;
- if(!u){
-  $('auth').classList.remove('hidden');
-  $('app').classList.add('hidden');
-  $('nav').classList.add('hidden');
-  return;
+auth.onAuthStateChanged(user=>{
+ document.getElementById("auth").classList.toggle("hidden",!!user);
+ document.getElementById("home").classList.toggle("hidden",!user);
+ if(user){
+  document.getElementById("userEmail").textContent=user.email;
+  document.getElementById("profileEmail").textContent=user.email;
+  loadProfile(user.uid);
  }
-
- $('auth').classList.add('hidden');
- $('app').classList.remove('hidden');
- $('nav').classList.remove('hidden');
-
- const s=await db.ref('users/'+u.uid).get();
- profile=s.val()||{};
- $('welcomeName').textContent=profile.name||profile.ffName||'Player';
- $('profileName').textContent=profile.name||'Player';
- $('verified').textContent=profile.levelVerified?'Verified':'Pending';
- $('details').innerHTML=
-  '<p>Name: '+safe(profile.name)+'</p>'+
-  '<p>Free Fire Name: '+safe(profile.ffName)+'</p>'+
-  '<p>State: '+safe(profile.state)+'</p>'+
-  '<p>City: '+safe(profile.city)+'</p>'+
-  '<p>Level: '+(profile.level||0)+'</p>'+
-  '<p>UID: '+u.uid+'</p>';
-
- if(u.uid===ADMIN_UID && !$('adminNav')){
-  $('nav').insertAdjacentHTML('beforeend',
-   `<button id="adminNav" onclick="page('adminPage')">Admin</button>`);
-}
- }
- watchData();
- page('homePage');
 });
 
-function watchData(){
- db.ref('coins/'+user.uid).on('value',s=>{
-  const c=s.val()||{};
-  $('balance').textContent=c.balance||0;
-  const tx=c.transactions||{};
-  $('transactions').innerHTML=Object.values(tx).map(x=>
-   '<div class="card">'+safe(x.type||'Transaction')+
-   ' : '+(x.amount||0)+'</div>'
-  ).join('')||'No transactions';
- });
- db.ref('matches').on('value',s=>{
-  matches=s.val()||{};
-  renderMatches();
+function showPage(page){
+ ["homeContent","tournaments","matches","profile"].forEach(id=>{
+  document.getElementById(id).classList.toggle("hidden",id!==page);
  });
 }
 
-function page(id){
- ['homePage','gamePage','matchesPage','myPage','walletPage',
-  'profilePage','profileDetails','adminPage'].forEach(x=>$(x).classList.add('hidden'));
- $(id).classList.remove('hidden');
- if(id==='myPage')renderMy();
- if(id==='adminPage')renderAdmin();
+function chooseMode(mode){
+ alert(mode+" selected. Tournament joining backend abhi connect nahi hai.");
 }
 
-function safe(v){
- return String(v||'').replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- }[c]));
-}
-
-function showMode(mode){
- page('matchesPage');
- $('matchesList').innerHTML='';
- Object.entries(matches).forEach(([id,m])=>{
-  if(m.mode===mode)$('matchesList').appendChild(matchCard(id,m));
- });
-}
-
-function matchCard(id,m){
- const d=document.createElement('div');
- d.className='card';
- d.innerHTML='<h3>'+safe(m.title)+'</h3>'+
- '<p>'+safe(m.mode)+'</p>'+
- '<p>Players: '+(m.joinedCount||0)+'/'+(m.slots||40)+'</p>'+
- '<p>Entry: '+(m.fee||0)+' Demo Coins</p>'+
- '<p>'+ (m.date?new Date(m.date).toLocaleString():'Time pending')+'</p>'+
- '<button class="gold" onclick="joinMatch(\''+id+'\')">Join Match</button>';
- return d;
-}
-
-function renderMatches(){
- const cards=Object.entries(matches).map(([id,m])=>matchCard(id,m).outerHTML).join('');
- $('matchesList').innerHTML=cards||'Abhi koi tournament nahi hai.';
- $('homeMatches').innerHTML=cards||'Abhi koi tournament nahi hai.';
- if(user&&user.uid===ADMIN_UID)renderAdmin();
-}
-
-async function joinMatch(id){
- try{
-  const m=matches[id];
-  if(!m)return alert('Match nahi mila.');
-  if(profile.banned)return alert('Account banned hai.');
-  if(Number(profile.level)<40||!profile.levelVerified)
-   return alert('Level 40 aur admin verification zaroori hai.');
-
-  const joined=await db.ref('joins/'+id+'/'+user.uid).get();
-  if(joined.exists())return alert('Aap pehle se joined hain.');
-
-  const coinRef=db.ref('coins/'+user.uid);
-  const s=await coinRef.get();
-  const balance=(s.val()||{}).balance||0;
-  const fee=Number(m.fee)||0;
-  if(balance<fee)return alert('Demo Coins kam hain.');
-
-  // NOTE: Prototype only. Production join and coin deduction must
-  // be one trusted atomic backend operation.
-  await coinRef.child('balance').set(balance-fee);
-  await coinRef.child('transactions').push({
-   type:'Match Entry',amount:-fee,at:Date.now(),matchId:id
-  });
-  await db.ref('joins/'+id+'/'+user.uid).set({
-   ffName:profile.ffName,joinedAt:Date.now()
-  });
-  await db.ref('matches/'+id+'/joinedCount').set((m.joinedCount||0)+1);
-  alert('Match joined!');
- }catch(e){alert(e.message)}
-}
-
-async function renderMy(){
- const s=await db.ref('joins').get();
- const all=s.val()||{};
- let html='';
- Object.entries(all).forEach(([id,players])=>{
-  if(players&&players[user.uid]&&matches[id]){
-   html+='<div class="card"><b>'+safe(matches[id].title)+'</b>'+
-   '<p>'+safe(matches[id].mode)+'</p>'+
-   '<button onclick="showRoom(\''+id+'\')">Room Details</button></div>';
-  }
- });
- $('myList').innerHTML=html||'Aapne abhi koi match join nahi kiya.';
-}
-
-async function showRoom(id){
- const joined=await db.ref('joins/'+id+'/'+user.uid).get();
- if(!joined.exists())return alert('Aap is match mein joined nahi hain.');
- const s=await db.ref('matchRooms/'+id).get();
- const r=s.val();
- if(!r||!r.roomOpen)return alert('Room abhi open nahi hua.');
- alert('Room ID: '+(r.roomId||'')+'\nPassword: '+(r.password||''));
-}
-
-async function createMatch(){
- if(user.uid!==ADMIN_UID)return;
- const title=$('mTitle').value.trim();
- if(!title)return alert('Tournament name bharein.');
+function saveProfile(){
+ const user=auth.currentUser;
+ if(!user)return;
  const data={
-  title,mode:$('mMode').value,
-  fee:Number($('mFee').value)||0,
-  slots:Number($('mSlots').value)||40,
-  date:$('mDate').value?new Date($('mDate').value).getTime():null,
-  joinedCount:0,status:'upcoming',createdAt:Date.now()
+  freeFireName:document.getElementById("ffname").value.trim(),
+  state:document.getElementById("state").value.trim(),
+  city:document.getElementById("city").value.trim(),
+  level:Number(document.getElementById("level").value)||0
  };
- await db.ref('matches').push(data);
- alert('Tournament created.');
+ db.ref("profiles/"+user.uid).update(data)
+ .then(()=>document.getElementById("profileMessage").textContent="Profile saved.")
+ .catch(e=>document.getElementById("profileMessage").textContent=e.message);
 }
 
-function renderAdmin(){
- if(user.uid!==ADMIN_UID)return;
- $('adminMatches').innerHTML=Object.entries(matches).map(([id,m])=>
-  '<div class="card"><b>'+safe(m.title)+'</b>'+
-  '<p>'+ (m.joinedCount||0)+'/'+m.slots+' joined</p>'+
-  '<input id="rid_'+id+'" placeholder="Room ID">'+
-  '<input id="rp_'+id+'" placeholder="Room Password">'+
-  '<button onclick="saveRoom(\''+id+'\')">Open Room</button>'+
-  '<button onclick="closeRoom(\''+id+'\')">Close Room</button></div>'
- ).join('')||'No matches';
-}
-
-async function saveRoom(id){
- if(user.uid!==ADMIN_UID)return;
- await db.ref('matchRooms/'+id).set({
-  roomId:$('rid_'+id).value,
-  password:$('rp_'+id).value,
-  roomOpen:true
+function loadProfile(uid){
+ db.ref("profiles/"+uid).once("value").then(s=>{
+  const p=s.val()||{};
+  document.getElementById("ffname").value=p.freeFireName||"";
+  document.getElementById("state").value=p.state||"";
+  document.getElementById("city").value=p.city||"";
+  document.getElementById("level").value=p.level||"";
  });
- alert('Room opened.');
-}
-
-async function closeRoom(id){
- if(user.uid!==ADMIN_UID)return;
- await db.ref('matchRooms/'+id+'/roomOpen').set(false);
-}
-
-async function verifyPlayer(){
- if(user.uid!==ADMIN_UID)return;
- const uid=$('targetUid').value.trim();
- if(uid)await db.ref('users/'+uid+'/levelVerified').set(true);
-}
-
-async function banPlayer(){
- if(user.uid!==ADMIN_UID)return;
- const uid=$('targetUid').value.trim();
- if(uid)await db.ref('users/'+uid+'/banned').set(true);
-}
-
-function simpleInfo(name){alert(name+' section abhi setup hona baaki hai.')}
-function shareWebsite(){
- if(navigator.share)navigator.share({title:'SOHEL ESPORTS',url:location.href});
- else prompt('Website link copy karein:',location.href);
-}
-function changeLanguage(){
- const choice=prompt('Language select karein: Hindi ya English');
- if(choice)alert('Language selection: '+choice+'. Full translation setup abhi baaki hai.');
 }
 </script>
 </body>
