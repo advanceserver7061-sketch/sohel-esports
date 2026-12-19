@@ -270,7 +270,8 @@ auth.onAuthStateChanged(async u=>{
 
  if(u.uid===ADMIN_UID && !$('adminNav')){
   $('nav').insertAdjacentHTML('beforeend',
-   '<button id="adminNav" onclick="page(\\'adminPage\\')">Admin</button>');
+   `<button id="adminNav" onclick="page('adminPage')">Admin</button>`);
+}
  }
  watchData();
  page('homePage');
